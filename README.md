@@ -1,179 +1,161 @@
-# GOMOS — Rede Social de Academia 🏋️💪
+# GOMOS
 
-> **Tagline:** *"Treina. Posta. Supera."*
-> **Público-alvo:** Frequentadores de academia de qualquer nível.
+Rede social de treino em PHP (MVC) e MySQL: monte fichas, registre treinos reais, interaja com amigos e suba no ranking.
 
-O **GOMOS** é uma plataforma social completa desenvolvida em PHP Puro (padrão MVC) e MySQL para praticantes de musculação. Inspirado no compartilhamento de fichas de treino e na gamificação esportiva, os usuários podem montar fichas de treino dinâmicas, registrar check-ins em academias locais, curtir e comentar os treinos de amigos, comparar volumes de carga lado a lado e subir no ranking regional e nacional.
+![PHP](https://img.shields.io/badge/PHP-8.x-777BB4?logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-MariaDB-4479A1?logo=mysql&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?logo=bootstrap&logoColor=white)
 
----
+## Sobre
 
-## 🌟 Funcionalidades e Recursos Principais
+Trabalho final do curso técnico (CEET Vasco Coutinho). O GOMOS ("Treina. Posta. Supera.") é voltado a quem frequenta academia: o usuário cria fichas de treino, executa o treino em um tracker, publica o resultado no feed, comenta e curte os treinos dos amigos e disputa posições em rankings nacional, entre amigos e regional. Não usa framework: roteador, autoloader e camada de acesso a dados são próprios.
 
-O GOMOS não é apenas um gerenciador de rotinas, mas um ecossistema integrado com foco em gamificação e compartilhamento social:
+## Funcionalidades
 
-### 1. 📋 Minhas Fichas (Templates de Treino)
-* **Rotinas Privadas por Padrão**: As rotinas criadas no construtor de treinos servem como seus templates de treino e ficam guardadas na aba "Minhas Fichas", sem poluir o feed principal.
-* **Cópia de Fichas**: Gostou do treino de algum amigo no feed, na busca ou no perfil dele? Com apenas um clique você pode copiar a ficha completa para a sua biblioteca (salva com o sufixo `(Copiado)`), facilitando o compartilhamento de rotinas.
+- **Cadastro e login** com senha em hash (`password_hash`/`password_verify`). O mesmo login atende usuários comuns e administradores (tabela separada).
+- **Fichas de treino**: construtor dinâmico de exercícios, fichas privadas por padrão, catálogo de exercícios na seed (88 itens) e cópia da ficha de outro atleta (entra na sua biblioteca como privada, com sufixo `(Copiado)`).
+- **Workout Tracker**: execução da ficha com cronômetro, timer de descanso com bip (Web Audio API), peso e repetições reais (aceita vírgula decimal) e modal de finalização com duração, séries, volume total e foto opcional.
+- **Feed**: apenas treinos realizados, com foto, nota e tabela de exercícios; curtir e comentar.
+- **Perfil** em abas (histórico de treinos e fichas), edição de perfil, pedidos de amizade (adicionar, aceitar, recusar).
+- **Comparador de treinos** com gráficos Chart.js.
+- **Busca** de treinos na sidebar (autocomplete via `GET /treinos/buscar`) e página de pesquisa.
+- **Academias**: busca, vínculo do usuário a uma academia e check-in (também gerado ao finalizar um treino).
+- **Conquistas** (badges) desbloqueadas por ações e que também somam pontos.
+- **Rankings**: Brasil (top 50), amigos e região (cidade/estado, filtrável por query string).
+- **Painel admin**: totais e gráfico de cadastros, CRUD de academias, exercícios e conquistas, gestão de usuários e exclusão de treinos.
+- **Interface responsiva** em tema escuro, com sidebar colapsável (estado salvo em `localStorage`).
 
-### 2. ⚡ Workout Tracker (Rastreador de Treinos Ativos)
-* **Execução em Tempo Real**: Inicie qualquer ficha salva para abrir a interface do rastreador de treino.
-* **Cronômetro e Timer de Descanso**: Acompanhe o tempo de treino decorrido. Ao marcar uma série concluída, um temporizador regressivo de descanso é acionado automaticamente e um **bip eletrônico** (Web Audio API) soa para avisar que o descanso acabou.
-* **Inputs Flexíveis**: Registre peso e repetições reais feitas. Suporta entrada de decimais com vírgula local (ex: `12,5 kg`).
-* **Modal Finalizar (Composer)**: Ao clicar em "Finalizar", o modal estilo Twitter calcula a duração exata do treino, a quantidade de séries concluídas e o **Volume Total de Carga (Ton)**. Adicione fotos e comentários para postar no feed.
+### Regras de pontuação
 
-### 3. 👥 Feed de Treinos & Interação Social
-* **Feed estilo Twitter**: Apenas treinos **efetivamente realizados** aparecem no feed social de treinos dos amigos, mantendo a timeline ativa com treinos reais.
-* **Mídia e Preview**: As publicações exibem fotos reais do treino, notas do atleta e um preview completo da tabela de exercícios com as séries, repetições e cargas reais executadas.
-* **Interações Gamificadas**: Dê curtidas rápidas (com ícone de coração preenchido) e comente nas publicações para interagir com a comunidade.
+| Ação | Pontos | Quem recebe |
+|---|---|---|
+| Treino realizado e publicado (finalizar no tracker) | +10 | Autor |
+| Ficha copiada por outro atleta | +10 | Criador da ficha |
+| Curtida recebida (descurtir remove os 3) | +3 | Dono do treino |
+| Comentário feito | +1 | Comentarista |
+| Cadastro concluído | +10 | Novo usuário |
+| Vincular-se a uma academia | +10 | Usuário |
+| Conquista desbloqueada | valor da conquista (seed: 0, 10, 15, 5, 30 e 100) | Usuário |
 
-### 4. 👤 Perfil do Atleta por Abas (Tabs)
-* **Divisão Organizada**: Perfis divididos de forma elegante em duas abas:
-  * **Histórico de Treinos**: Onde ficam todas as publicações de treinos efetivamente realizados por aquele atleta, com fotos e estatísticas.
-  * **Fichas de Treino**: Onde o atleta lista seus templates públicos/privados, permitindo que outros atletas vejam e copiem as fichas.
+Curtir ou copiar o próprio treino não gera pontos. Ranking ordena por pontos e, no empate, por total de treinos.
 
-### 5. 🏆 Sistema de Gamificação & Rankings
-Suba de nível e ganhe destaque na comunidade acumulando pontos de evolução no ranking oficial:
-* **Realizar um Treino**: **+10 pontos** (ao finalizar o treino no tracker).
-* **Ficha Copiada por Outro Atleta**: **+10 pontos** (valoriza criadores de treinos úteis).
-* **Curtida Recebida**: **+3 pontos** (para o dono do post).
-* **Deixar Comentário**: **+1 ponto** (para o comentarista, incentivando interações).
-* **Filtros por Abas**: Visualize a classificação dos melhores atletas em 3 esferas: Nacional (Brasil), Entre Amigos (sua rede de amigos) ou Regional (da mesma Cidade/Estado).
+## Arquitetura
 
-### 6. 📱 Interface Responsiva & Barra Lateral Colapsável
-* **Mobile-First**: Projetado com foco em aparelhos móveis para ser usado diretamente no salão da academia.
-* **Sidebar Inteligente**: No computador, a barra lateral de navegação pode ser recolhida/expandida para aumentar o espaço de visualização das fichas. O estado é persistido no navegador via `localStorage`.
-* **Design Livre de Sobreposições**: As áreas de conteúdo e cabeçalhos possuem espaçamentos dinâmicos que recuam ao colapsar a sidebar ou abrir o menu hambúrguer no celular, garantindo visibilidade limpa das informações.
-* **Busca Global**: Um campo de pesquisa no menu lateral permite buscar treinos e usuários dinamicamente com autocomplete/dropdown de resultados.
-
----
-
-## 🎨 Conceito e Identidade Visual
-
-A interface do GOMOS foi projetada para ter um impacto visual premium e moderno, adotando um tema escuro com detalhes vibrantes:
-
-*   **Fundo Principal:** `#0D0D0D` (preto profundo - foco)
-*   **Fundo dos Cards:** `#1A1A1A` (contraste elegante)
-*   **Acento Primário:** `#FF6B00` (laranja intenso - energia física)
-*   **Acento Secundário:** `#A3E635` (verde-limão - conquista de metas)
-*   **Tipografia:** `Bebas Neue` (títulos imponentes) e `Inter` (leitura limpa e fluida do corpo)
-
----
-
-## 📂 Estrutura do Projeto (MVC)
-
-O projeto está organizado conforme o padrão profissional de separação de responsabilidades (Model-View-Controller):
-
-```
-/gomos/
-├── /public/
-│   ├── index.php                  ← Roteador principal
-│   ├── .htaccess                  ← Reescrita de URLs amigáveis
-│   ├── /assets/
-│   │   ├── /css/
-│   │   │   ├── style.css          ← Estilos globais
-│   │   │   ├── landing.css        ← Estilos da landing page
-│   │   │   └── dashboard.css      ← Estilos do portal logado
-│   │   ├── /js/
-│   │   │   ├── main.js            ← Comportamentos gerais + AJAX likes
-│   │   │   └── treino.js          ← Builder dinâmico de exercícios
-│   │   └── /img/
-│   │       ├── logo.png           ← Gráfico oficial GOMOS
-│   │       └── (imagens e avatares do sistema)
-│
-├── /app/
-│   ├── /controllers/              ← Regras de controle de fluxo
-│   │   ├── AuthController.php
-│   │   ├── UsuarioController.php
-│   │   ├── TreinoController.php
-│   │   ├── RankingController.php
-│   │   ├── AcademiaController.php
-│   │   ├── FeedController.php
-│   │   └── AdminController.php
-│   │
-│   ├── /models/                   ← Interações e queries PDO com o BD
-│   │   ├── UsuarioModel.php
-│   │   ├── TreinoModel.php
-│   │   ├── ExercicioModel.php
-│   │   ├── RankingModel.php
-│   │   ├── AcademiaModel.php
-│   │   ├── AmizadeModel.php
-│   │   └── ComentarioModel.php
-│   │
-│   ├── /views/                    ← Camada de apresentação (Views)
-│   │   ├── /landing/              ← Páginas públicas
-│   │   ├── /auth/                 ← Telas de acesso
-│   │   ├── /perfil/               ← Visualização e edição de perfis
-│   │   ├── /treino/               ← Builder e comparador de volume
-│   │   ├── /feed/                 ← Postagens dos amigos
-│   │   ├── /ranking/              ← Leaderboard em abas
-│   │   ├── /academia/             ← Buscas e check-ins
-│   │   ├── /admin/                ← CRUDs administrativos e moderação
-│   │   └── /partials/             ← Inclusões de cabeçalho, rodapé e menus
-│   │
-│   ├── /config/
-│   │   └── Database.php           ← Conexão PDO Singleton
-│   │
-│   └── /helpers/
-│       ├── Session.php            ← Controle de sessões e Toast flashes
-│       └── Validator.php          ← Sanitização e validações de input
-│
-├── /database/
-│   └── gomos.sql                  ← Tabelas, chaves e sementes (seed)
-│
-└── README.md
+```mermaid
+flowchart LR
+    A[Navegador] -->|HTTP| B[.htaccess / php -S]
+    B --> C[public/index.php<br/>autoload + roteador]
+    C -->|rota casada| D[Controller]
+    D --> E[Model]
+    E -->|PDO prepared statements| F[(MySQL gomos)]
+    F --> E --> D
+    D -->|require| G[View + partials]
+    G -->|HTML| A
+    D -.->|JSON: curtir, buscar, finalizar| A
 ```
 
----
+- `public/index.php` registra um autoloader PSR-4 simples (`App\`), inicia a sessão e resolve a URL contra uma tabela de rotas (`{param}` vira grupo de regex). Rota sem correspondência devolve 404 com página temática.
+- Controllers validam sessão e entrada, chamam os models e carregam a view. Alguns endpoints respondem JSON (curtir, buscar treinos, finalizar treino).
+- Models concentram o SQL via PDO com prepared statements. `Database` é um singleton que tenta as portas 3306 e 3307 e cai para `localhost`.
+- Views são PHP puro com partials (header, navbar, sidebar, footer).
 
-## 🛠️ Requisitos de Instalação (XAMPP)
+## Stack
 
-1.  **Instalar o XAMPP** (com PHP 8.x e MySQL/MariaDB).
-2.  Garantir que a extensão Apache **`mod_rewrite`** esteja ativada no seu arquivo `httpd.conf` para permitir URLs amigáveis.
+| Camada | Tecnologia |
+|---|---|
+| Backend | PHP 8.x, MVC próprio, PDO |
+| Banco | MySQL / MariaDB (`utf8mb4`) |
+| Frontend | HTML, CSS, JavaScript, Bootstrap 5.3, jQuery + jQuery UI, Font Awesome, Chart.js (via CDN) |
+| Fontes | Bebas Neue e Inter |
+| Servidor | Apache com `mod_rewrite` (XAMPP) ou servidor embutido do PHP |
 
----
+## Como rodar
 
-## 🚀 Passo a Passo para Execução
+Pré-requisitos: PHP 8.x com `pdo_mysql` e um MySQL/MariaDB local. As bibliotecas de frontend vêm de CDN, então é preciso internet.
 
-### Passo 1: Mover o Projeto
-Copie a pasta inteira do projeto (`TrabalhoFinalWebVasco`) para a pasta de arquivos do seu servidor Apache, normalmente localizada em:
-*   **Windows:** `C:\xampp\htdocs\`
+### 1. Banco de dados
 
-### Passo 2: Inicializar os Serviços
-Abra o **Painel de Controle do XAMPP** e inicialize os módulos:
-*   `Apache`
-*   `MySQL`
+O script cria o banco `gomos` (`CREATE DATABASE IF NOT EXISTS`) e popula tabelas e dados de exemplo.
 
-### Passo 3: Importar o Banco de Dados
-1.  Acesse o panel do banco pelo navegador: `http://localhost/phpmyadmin/`
-2.  Crie um novo banco de dados chamado **`gomos`** com charset `utf8mb4_unicode_ci`.
-3.  Selecione o banco `gomos`, clique na aba **Importar** e escolha o arquivo SQL localizado em `/database/gomos.sql`.
-4.  Clique em **Executar** no final da página para rodar o script. As tabelas e dados de semente serão criados.
+Pelo phpMyAdmin: abra `http://localhost/phpmyadmin/`, aba **Importar**, escolha `gomos/database/gomos.sql` e execute.
 
-### Passo 4: Acessar a Aplicação
-Abra o seu navegador e acesse a URL (ajustando o nome da pasta conforme configurado no htdocs):
-*   `http://localhost/TrabalhoFinalWebVasco/gomos/`
+Ou pela linha de comando:
 
----
+```bash
+mysql -u root -p < gomos/database/gomos.sql
+```
 
-## 🔑 Credenciais para Testes
+A conexão está em `gomos/app/config/Database.php` (usuário `root`, senha vazia, banco `gomos`). Ajuste lá se o seu MySQL for diferente.
 
-Todos os usuários cadastrados como dados de sementes compartilham a mesma senha padrão: **`123456`**.
+### 2a. Com XAMPP (Apache)
 
-### 👤 Usuários Comuns (Musculação/Interação)
-*   **Ramon Dino:** `ramon@dino.com` ou `ramondino` (Nível Avançado, pontuação alta)
-*   **Renato Cariani:** `renato@cariani.com` ou `rcariani` (Nível Avançado)
-*   **Lucas Paton:** `lcspaton@gmail.com` ou `lucaspaton` (Nível Iniciante)
-*   **Carol Borba:** `carol@borba.com` ou `carolborba` (Nível Intermediário)
+1. Ative o `mod_rewrite` no `httpd.conf` e confirme `AllowOverride All` para o `htdocs`.
+2. Copie a pasta do projeto para `C:\xampp\htdocs\TrabalhoFinalWebVasco`.
+3. Inicie **Apache** e **MySQL** no painel do XAMPP.
+4. Acesse `http://localhost/TrabalhoFinalWebVasco/gomos/`.
 
-### 🔑 Usuários Administradores (Moderação/Painel)
-*   **Super Admin:** `admin@gomos.com` (Acesso completo a CRUDs de academias, moderar treinos e cadastrar novos badges)
-*   **Moderador:** `moderador@gomos.com`
+### 2b. Com o servidor embutido do PHP
 
----
+Na raiz do repositório:
 
-## 🔒 Segurança e Boas Práticas
+```bash
+php -S localhost:8000 -t gomos/public
+```
 
-*   **Padrão Singleton:** Conexão única centralizada para otimizar requisições do MySQL.
-*   **Zero SQL Injection:** Todas as queries são estruturadas utilizando Prepared Statements do PDO.
-*   **Prevenção de XSS:** Validações rigorosas de tipo e sanitização com `htmlspecialchars` em todas as saídas no template.
-*   **Senhas Seguras:** Criptografia de ponta-a-ponta com hashing nativo `password_hash()` com algoritmo bcrypt.
+Acesse `http://localhost:8000/`. O servidor embutido encaminha URLs inexistentes para `index.php`, então o `.htaccess` não é necessário.
+
+### Credenciais de teste
+
+Todos os usuários da seed usam a senha `123456`.
+
+| Perfil | Login |
+|---|---|
+| Usuário avançado | `ramon@dino.com` ou `ramondino` |
+| Usuário avançado | `renato@cariani.com` ou `rcariani` |
+| Usuário intermediário | `carol@borba.com` ou `carolborba` |
+| Usuário iniciante | `lcspaton@gmail.com` ou `lucaspaton` |
+| Administrador | `admin@gomos.com` |
+| Moderador | `moderador@gomos.com` |
+
+O login de administrador é feito apenas pelo e-mail.
+
+## Testes
+
+O projeto não tem testes automatizados. A verificação feita foi `php -l` em todos os arquivos PHP e requisições às rotas públicas (`/`, `/sobre`, `/login`, assets) com `php -S`.
+
+## Estrutura do projeto
+
+```
+index.php                      Redireciona a raiz para gomos/public/
+gomos/
+├── .htaccess                  Encaminha tudo para public/
+├── database/gomos.sql         Schema (13 tabelas) e dados de exemplo
+├── public/
+│   ├── index.php              Autoloader, rotas e resolução
+│   ├── .htaccess              URLs amigáveis (reescreve para index.php)
+│   └── assets/                css/, js/ (main.js, treino.js), img/
+└── app/
+    ├── config/Database.php    Conexão PDO singleton
+    ├── controllers/           Auth, Usuario, Treino, Feed, Ranking, Academia, Admin, Landing
+    ├── models/                Usuario, Treino, Exercicio, Ranking, Academia, Amizade, Comentario
+    ├── helpers/               Session (sessão e flashes), Validator (sanitização)
+    └── views/                 landing, auth, feed, perfil, treino, ranking, academia, admin, partials
+```
+
+## Decisões técnicas
+
+- **MVC e roteador próprios, sem framework**: o objetivo do trabalho era demonstrar a separação de responsabilidades, e a tabela de rotas com regex cobre o necessário.
+- **PDO com prepared statements e singleton de conexão**: evita SQL injection e reaproveita uma conexão por requisição.
+- **Ficha separada de treino realizado**: finalizar no tracker cria um novo treino público a partir da ficha, assim o feed mostra só o que foi executado e a ficha continua como template privado.
+- **Pontuação centralizada em `UsuarioModel::adicionarPontos`**: os eventos chamam o mesmo método, que também dispara a conquista "Lenda dos Gomos" ao atingir 100 pontos.
+- **Entrada e saída tratadas em camadas**: `Validator::sanitize` na entrada, `htmlspecialchars` nas views, upload da foto do treino restrito a jpg, jpeg, png e gif, com limite de 5 MB.
+
+## Próximos passos
+
+- Proteção CSRF nos formulários POST (hoje não há token).
+- Mover credenciais do banco para variáveis de ambiente.
+- Testes automatizados dos models de pontuação.
+
+## Autor
+
+Lucas Paton — [LinkedIn](https://www.linkedin.com/in/lucas-paton-120620268) · [GitHub](https://github.com/LucasPaton)
