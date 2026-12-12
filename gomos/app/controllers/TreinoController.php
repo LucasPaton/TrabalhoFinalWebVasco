@@ -540,7 +540,7 @@ class TreinoController {
             header('Content-Type: application/json');
             echo json_encode([
                 'status' => 'sucesso',
-                'mensagem' => 'Treino concluído e publicado! Parabéns pelos ganhos! +30 pontos de evolução adicionados.',
+                'mensagem' => 'Treino concluído e publicado! Parabéns pelos ganhos! +10 pontos de evolução adicionados.',
                 'duracao' => $duracao_minutos
             ]);
             exit();
