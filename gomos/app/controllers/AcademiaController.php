@@ -99,7 +99,7 @@ class AcademiaController {
         $sucesso = $academiaModel->registrarCheckin($usuario_id, $academia_id, $treino_id ?: null, $observacao);
 
         if ($sucesso) {
-            Session::setFlash('success', '🏋️ Check-in registrado com sucesso! +5 pontos no Ranking.');
+            Session::setFlash('success', '🏋️ Check-in registrado com sucesso!');
         } else {
             Session::setFlash('danger', 'Houve um erro ao registrar seu check-in.');
         }

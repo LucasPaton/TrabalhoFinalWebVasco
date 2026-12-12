@@ -94,19 +94,8 @@ class AcademiaModel {
             // Check-ins não concedem mais pontos de evolução diretamente
             $uModel = new UsuarioModel();
 
-            // Verifica conquista de check-in / membro ativo (ID 3 na seed)
+            // Primeiro check-in desbloqueia a conquista "Membro Ativo" (ID 3 na seed)
             $uModel->desbloquearConquista($usuario_id, 3);
-            
-            // Verifica se o usuário fez 10 check-ins para conceder a conquista "Rato de Academia" (ID 3 na tabela conquistas, mas vamos ver a seed: ID 3 é checkin1.png. Conquista de 10 check-ins é ID 3 na tabela conquistas? A seed diz ID 3 é "Membro Ativo", ID 4 é "Feedback Construtivo", ID 5 é "Atleta Curtido", ID 6 é "Lenda dos Gomos". Conquista 10 check-ins é ID 3 ou ID do "Rato de Academia"? Ah! Na seed escrevemos conquistas na seguinte ordem:
-            // 1: Pioneiro, 2: Primeiro Supino, 3: Membro Ativo, 4: Feedback Construtivo, 5: Atleta Curtido, 6: Lenda dos Gomos.
-            // Wait, we didn't add "Rato de Academia" (10 check-ins) to the seed list, but we can check if it exists or grant it. Let's see: we wrote the seed with 'Membro Ativo' (ID 3) and 'Lenda dos Gomos' (ID 6). Let's see what is the ID of "Membro Ativo" - it's 3. In checkin we grant ID 3. Let's count check-ins. If the user has 10 check-ins, we can grant a future achievement or points).
-            $sql_count = "SELECT COUNT(*) as total FROM check_ins_academia WHERE usuario_id = :usuario_id";
-            $stmt_count = $this->db->prepare($sql_count);
-            $stmt_count->execute([':usuario_id' => $usuario_id]);
-            $count = $stmt_count->fetch();
-            
-            // Se o usuário completou 10 check-ins, poderíamos conceder outra conquista se estivesse cadastrada.
-            // Para garantir robustez, vamos apenas conceder pontos extras se for o caso.
         }
 
         return $result;
