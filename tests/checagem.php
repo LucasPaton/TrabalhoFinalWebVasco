@@ -46,7 +46,50 @@ foreach ($views as $arq) {
     confere($forms === $campos, basename(dirname($arq)) . '/' . $arq->getFilename() . ": $forms form(s) POST, $campos token(s)");
 }
 
-// 4. Servidor rodando (opcional)
+// 4. Escape único: o texto é gravado com entidades (Validator::sanitize) e e() não recodifica
+require __DIR__ . '/../gomos/app/helpers/Validator.php';
+$gravado = App\Helpers\Validator::sanitize('Supino & Crucifixo "pesado" <b>x</b>');
+confere(e($gravado) === 'Supino &amp; Crucifixo &quot;pesado&quot; x', 'dado sanitizado sai escapado uma vez (sem &amp;amp;)');
+$semEscapeAntigo = true;
+foreach ($views as $arq) {
+    if ($arq->getExtension() === 'php' && strpos(file_get_contents($arq), 'htmlspecialchars(') !== false) {
+        $semEscapeAntigo = false;
+        echo "        htmlspecialchars ainda em " . $arq->getFilename() . PHP_EOL;
+    }
+}
+confere($semEscapeAntigo, 'views usam só e() (nenhum htmlspecialchars que codifique de novo)');
+
+// 5. Visibilidade de fichas: buscarPorId com SQLite em memória no lugar do MySQL
+require __DIR__ . '/../gomos/app/config/Database.php';
+require __DIR__ . '/../gomos/app/models/TreinoModel.php';
+$pdo = new PDO('sqlite::memory:', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
+$pdo->exec("CREATE TABLE usuarios (id INTEGER PRIMARY KEY, nome TEXT, username TEXT, foto_perfil TEXT, nivel_fitness TEXT);
+            CREATE TABLE treinos (id INTEGER PRIMARY KEY, usuario_id INT, titulo TEXT, publico INT);
+            CREATE TABLE curtidas (treino_id INT, usuario_id INT);
+            CREATE TABLE comentarios (treino_id INT, usuario_id INT);
+            INSERT INTO usuarios (id, nome, username) VALUES (1, 'Dono', 'dono'), (2, 'Outro', 'outro');
+            INSERT INTO treinos VALUES (10, 1, 'Ficha privada', 0), (11, 1, 'Treino publico', 1);");
+$ref = new ReflectionClass(App\Config\Database::class);
+$db = $ref->newInstanceWithoutConstructor();
+$conn = $ref->getProperty('conn');
+$conn->setAccessible(true);
+$conn->setValue($db, $pdo);
+$ref->setStaticPropertyValue('instance', $db);
+$tm = new App\Models\TreinoModel();
+confere($tm->buscarPorId(10, 1) !== false, 'dono abre a própria ficha privada');
+confere($tm->buscarPorId(10, 2) === false, 'outro usuário não abre ficha privada');
+confere($tm->buscarPorId(11, 2) !== false, 'outro usuário abre treino público');
+
+// Curtir e comentar conferem a visibilidade antes de agir
+$ctrl = file_get_contents(__DIR__ . '/../gomos/app/controllers/TreinoController.php');
+foreach (['curtir' => 'toggleCurtida(', 'comentar' => '->criar($treino_id'] as $acao => $efeito) {
+    preg_match('/function ' . $acao . '\(.*?\n    }\n/s', str_replace("\r\n", "\n", $ctrl), $m);
+    $corpo = $m[0] ?? '';
+    $guarda = strpos($corpo, 'buscarPorId($treino_id, $usuario_id)');
+    confere($guarda !== false && $guarda < strpos($corpo, $efeito), "$acao confere público/dono antes de gravar");
+}
+
+// 6. Servidor rodando (opcional)
 if (!empty($argv[1])) {
     $base = rtrim($argv[1], '/');
     $req = function ($metodo, $url, $corpo = '', $cookie = '') {
