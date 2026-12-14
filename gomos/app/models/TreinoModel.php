@@ -55,14 +55,14 @@ class TreinoModel {
 
             // Apenas incrementa estatísticas e prêmios se for treino realizado público (publico = 1)
             if (isset($dados['publico']) && $dados['publico'] == 1) {
-                // Atualiza total_treinos no perfil do usuário e soma 10 pontos
-                $sql_u = "UPDATE usuarios SET total_treinos = total_treinos + 1, pontos_ranking = pontos_ranking + 10 WHERE id = :usuario_id";
-                $stmt_u = $this->db->prepare($sql_u);
-                $stmt_u->execute([':usuario_id' => $dados['usuario_id']]);
+                // Atualiza total_treinos e soma 10 pontos pelo mesmo caminho dos outros eventos
+                // (adicionarPontos também confere a conquista "Lenda dos Gomos")
+                $uModel = new UsuarioModel();
+                $uModel->incrementarTreinos($dados['usuario_id']);
+                $uModel->adicionarPontos($dados['usuario_id'], 10);
 
                 // Se for treino de Peito, ganha conquista de "Primeiro Supino" (ID 2 na seed)
                 if (stripos($dados['grupo_muscular'], 'peito') !== false) {
-                    $uModel = new UsuarioModel();
                     $uModel->desbloquearConquista($dados['usuario_id'], 2);
                 }
             }
@@ -100,6 +100,8 @@ class TreinoModel {
 
     /**
      * Busca um treino por ID.
+     * Com $usuario_logado_id, só retorna treinos públicos ou do próprio usuário
+     * (fichas privadas não abrem por ID para terceiros). Sem ele, busca irrestrita (uso interno/admin).
      */
     public function buscarPorId($id, $usuario_logado_id = null) {
         $sql = "SELECT t.*, u.nome as nome_usuario, u.username, u.foto_perfil, u.nivel_fitness,
@@ -113,11 +115,15 @@ class TreinoModel {
         $sql .= " FROM treinos t 
                   INNER JOIN usuarios u ON t.usuario_id = u.id 
                   WHERE t.id = :id";
+        if ($usuario_logado_id) {
+            $sql .= " AND (t.publico = 1 OR t.usuario_id = :dono_id)";
+        }
         
         $stmt = $this->db->prepare($sql);
         $params = [':id' => $id];
         if ($usuario_logado_id) {
             $params[':logado_id'] = $usuario_logado_id;
+            $params[':dono_id'] = $usuario_logado_id;
         }
         
         $stmt->execute($params);
@@ -390,7 +396,7 @@ class TreinoModel {
      * Clona/Copia um treino para a ficha do usuário logado.
      */
     public function copiarTreino($treino_id, $novo_usuario_id) {
-        $treino = $this->buscarPorId($treino_id);
+        $treino = $this->buscarPorId($treino_id, $novo_usuario_id);
         $exercicios = $this->buscarExercicios($treino_id);
 
         if (!$treino) {
