@@ -223,7 +223,8 @@ sequenceDiagram
     TC->>TM: criar com publico = 1
     TM->>DB: BEGIN
     TM->>DB: INSERT treinos e INSERT exercicios_treino
-    TM->>DB: UPDATE usuarios total_treinos + 1, pontos_ranking + 10
+    TM->>UM: incrementarTreinos e adicionarPontos +10
+    UM->>DB: UPDATE usuarios, confere Lenda dos Gomos aos 100 pontos
     opt grupo muscular contem peito
         TM->>UM: desbloquearConquista Primeiro Supino
         UM->>DB: INSERT usuario_conquistas
@@ -254,11 +255,16 @@ O que o projeto faz:
 
 - Senhas com `password_hash` (bcrypt) e verificação com `password_verify`, tanto para usuários quanto para administradores.
 - Todas as consultas com valores externos passam por prepared statements; as poucas chamadas a `query()` usam SQL fixo, sem variável.
-- Entrada de formulários tratada por `Validator::sanitize` (`strip_tags` + `htmlspecialchars`), com validação de e-mail por `filter_var` e senha mínima de 6 caracteres.
+- Entrada de formulários tratada por `Validator::sanitize` (`strip_tags` + `htmlspecialchars`), com validação de e-mail por `filter_var` e senha mínima de 6 caracteres. O JSON de exercícios enviado pelo tracker ao finalizar o treino passa pela mesma sanitização.
+- Saída escapada nas views com o helper `e()` (`app/helpers/functions.php`, `htmlspecialchars` com `ENT_QUOTES` e sem recodificar entidades que já vieram sanitizadas da entrada). O título no gráfico de comparação vai para o JavaScript via `json_encode` com `JSON_HEX_*`.
+- Token CSRF por sessão: todo formulário POST leva `csrf_field()` e as chamadas AJAX mandam o token (campo `csrf_token` ou cabeçalho `X-CSRF-Token`). O front controller rejeita com 403 qualquer POST sem token válido, num ponto só, antes do roteamento.
+- Sessão: `session_regenerate_id(true)` no login (usuário, admin e cadastro com login automático); cookie de sessão `HttpOnly`, `SameSite=Lax` e `Secure` quando a requisição é HTTPS.
+- Fichas privadas (`publico = 0`) só abrem para o dono: `TreinoModel::buscarPorId` filtra por `publico = 1 OR usuario_id = logado` quando recebe o usuário, e visualizar, iniciar, finalizar, comparar e copiar passam o usuário logado.
+- `display_errors` desligado por padrão (ligue com `GOMOS_DEBUG=1` no ambiente de desenvolvimento); falha de conexão com o banco vai para o log e o visitante vê só uma mensagem genérica.
 - Upload da foto do treino restrito por extensão (jpg, jpeg, png, gif) e tamanho (5 MB), salvo com nome derivado de `md5`.
 - `Options -Indexes` no `.htaccess` e `UNIQUE KEY` no banco para as regras de unicidade.
 
-O que ainda não faz (ver limitações): token CSRF, `session_regenerate_id` no login, controle de visibilidade de fichas privadas e escape em todos os pontos de saída.
+O que ainda não faz: credenciais do banco fora do código, limite de tentativas de login e checagem do conteúdo real do upload (hoje só a extensão).
 
 ## Stack
 
@@ -322,12 +328,21 @@ O login de administrador é feito apenas pelo e-mail.
 
 ## Testes
 
-O projeto não tem testes automatizados. A verificação feita foi `php -l` em todos os arquivos PHP e requisições às rotas públicas (`/`, `/sobre`, `/login`, assets) com `php -S`.
+`tests/checagem.php` é uma checagem simples, sem banco e sem framework:
+
+```bash
+php tests/checagem.php                          # helper e(), token CSRF e todo form POST com token
+php -S 127.0.0.1:8080 -t gomos/public &         # opcional: servidor local
+php tests/checagem.php http://127.0.0.1:8080    # + token no /login, cookie HttpOnly/SameSite e POST sem token = 403
+```
+
+Os models (pontuação, visibilidade de fichas) dependem de MySQL e não têm teste automatizado; a verificação deles é manual.
 
 ## Estrutura do projeto
 
 ```
 index.php                      Redireciona a raiz para gomos/public/
+tests/checagem.php             Checagem de segurança sem banco (escape, CSRF, cookie)
 gomos/
 ├── .htaccess                  Encaminha tudo para public/
 ├── database/gomos.sql         Schema (13 tabelas) e dados de exemplo
@@ -339,33 +354,29 @@ gomos/
     ├── config/Database.php    Conexão PDO singleton
     ├── controllers/           Auth, Usuario, Treino, Feed, Ranking, Academia, Admin, Landing
     ├── models/                Usuario, Treino, Exercicio, Ranking, Academia, Amizade, Comentario
-    ├── helpers/               Session (sessão e flashes), Validator (sanitização)
+    ├── helpers/               Session (sessão e flashes), Validator (sanitização), functions.php (e(), CSRF)
     └── views/                 landing, auth, feed, perfil, treino, ranking, academia, admin, partials
 ```
 
 ## Decisões técnicas
 
-- **MVC e roteador próprios em vez de Laravel/Slim:** o objetivo do trabalho era demonstrar a separação de responsabilidades, e uma tabela de rotas com regex cobre o necessário em um arquivo. Custo: sem middleware, cada ação repete `Session::check()` e não há proteção CSRF pronta.
+- **MVC e roteador próprios em vez de Laravel/Slim:** o objetivo do trabalho era demonstrar a separação de responsabilidades, e uma tabela de rotas com regex cobre o necessário em um arquivo. Custo: sem middleware, cada ação repete `Session::check()`, e a proteção CSRF teve de ser feita à mão no front controller.
 - **PDO com prepared statements e singleton de conexão:** evita SQL injection e reaproveita uma conexão por requisição, o que também permite que models diferentes participem da mesma transação. Custo: credenciais fixas na classe e acoplamento global.
 - **Ficha e treino realizado na mesma tabela, separados por `publico`:** finalizar no tracker cria um novo treino público a partir da ficha, então o feed mostra só o que foi executado e a ficha continua como template. Custo: a coluna carrega dois significados (visibilidade e tipo) e toda consulta precisa lembrar do filtro.
 - **Contadores desnormalizados em `usuarios` e `treinos`:** feed e ranking leem números prontos em vez de agregar curtidas e treinos a cada página. Custo: os contadores precisam ser mantidos em cada evento (curtir, comentar, excluir).
-- **Regras de pontuação no model, perto do evento:** cada ação soma seus pontos onde acontece; conquistas e pontos extras passam por `UsuarioModel::adicionarPontos` e `desbloquearConquista`. Custo: a criação de treino e o cadastro somam pontos direto no SQL, sem passar por `adicionarPontos`, então a checagem dos 100 pontos não roda nesses dois eventos.
+- **Regras de pontuação no model, perto do evento:** cada ação soma seus pontos onde acontece; conquistas e pontos extras passam por `UsuarioModel::adicionarPontos` e `desbloquearConquista`. O treino realizado também soma seus +10 por `adicionarPontos`, então a checagem dos 100 pontos roda em todo evento que pontua. Custo: o cadastro grava os 10 pontos iniciais direto no `INSERT` (sem efeito prático, já que 10 não chega aos 100).
 
 ## Limitações conhecidas
 
-- **Sem CSRF:** todos os formulários POST (curtir, excluir treino, ações de admin) aceitam requisição de outra origem com a sessão do usuário.
-- **XSS armazenado no treino realizado:** a observação e os nomes de exercício enviados ao finalizar o treino são gravados sem sanitização e impressos sem `htmlspecialchars` em `feed/index.php` e `treino/visualizar.php`. Fichas criadas pelo formulário passam por `Validator::sanitize`; o caminho do tracker não.
-- **Fichas privadas acessíveis por ID:** `TreinoModel::buscarPorId` não filtra `publico` nem dono, então `/treino/{id}` e `/treino/iniciar/{id}` abrem a ficha privada de qualquer usuário logado.
+- **Sanitização na entrada:** `Validator::sanitize` grava texto já com entidades HTML. As views usam `e()` sem recodificar, mas algumas chamadas antigas a `htmlspecialchars` ainda podem mostrar `&amp;` em textos com `&`, e o gráfico de comparação mostra o título com as entidades.
+- **Curtir e comentar por ID:** as rotas de curtida e comentário não conferem se o treino é público; dá para curtir ou comentar uma ficha privada de outro usuário sabendo o ID (sem ver o conteúdo dela).
 - **Check-in na academia 1 por padrão:** ao finalizar um treino, quem não tem academia vinculada recebe check-in na academia de ID 1.
-- **Sessão:** sem `session_regenerate_id` após o login; `display_errors` está ligado em `public/index.php` e uma falha de conexão imprime a mensagem do PDO.
-- **Conquista "Lenda dos Gomos" atrasada:** os +10 do treino realizado não passam por `adicionarPontos`, então quem chega a 100 pontos por um treino só recebe a conquista no próximo evento que pontuar.
 - **`ranking_historico` sem uso:** a tabela existe e tem seed, mas nenhum código grava snapshots mensais.
-- **Sem testes automatizados** e sem CI; a verificação é manual.
+- **Sem testes dos models** e sem CI; só a checagem de `tests/checagem.php`, que não usa banco.
 
 ## Próximos passos
 
-- Proteção CSRF nos formulários POST (hoje não há token).
-- Escapar a saída em todas as views e filtrar fichas privadas por dono em `buscarPorId`.
+- Conferir visibilidade também em curtir e comentar.
 - Mover credenciais do banco para variáveis de ambiente.
 - Testes automatizados dos models de pontuação.
 
