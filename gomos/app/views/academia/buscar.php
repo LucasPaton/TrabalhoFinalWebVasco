@@ -31,13 +31,13 @@ $usuarioAcademiaId = \App\Helpers\Session::get('academia_id');
                         <form action="<?= $rootUrl ?>/academias" method="GET">
                             <div class="row g-2">
                                 <div class="col-md-5">
-                                    <input type="text" name="nome" class="form-control form-control-gomos" placeholder="Buscar unidade..." value="<?= e(isset($_GET['nome']) ? htmlspecialchars($_GET['nome']) : '') ?>">
+                                    <input type="text" name="nome" class="form-control form-control-gomos" placeholder="Buscar unidade..." value="<?= e(isset($_GET['nome']) ? e($_GET['nome']) : '') ?>">
                                 </div>
                                 <div class="col-md-4 col-7">
-                                    <input type="text" name="cidade" class="form-control form-control-gomos" placeholder="Cidade..." value="<?= e(isset($_GET['cidade']) ? htmlspecialchars($_GET['cidade']) : '') ?>">
+                                    <input type="text" name="cidade" class="form-control form-control-gomos" placeholder="Cidade..." value="<?= e(isset($_GET['cidade']) ? e($_GET['cidade']) : '') ?>">
                                 </div>
                                 <div class="col-md-2 col-3">
-                                    <input type="text" name="estado" class="form-control form-control-gomos" placeholder="UF" maxlength="2" value="<?= e(isset($_GET['estado']) ? htmlspecialchars($_GET['estado']) : '') ?>">
+                                    <input type="text" name="estado" class="form-control form-control-gomos" placeholder="UF" maxlength="2" value="<?= e(isset($_GET['estado']) ? e($_GET['estado']) : '') ?>">
                                 </div>
                                 <div class="col-md-1 col-2">
                                     <button type="submit" class="btn btn-primary-gomos w-100 p-2 text-center" style="height: 100%; display: flex; align-items: center; justify-content: center;"><i class="fa-solid fa-search"></i></button>

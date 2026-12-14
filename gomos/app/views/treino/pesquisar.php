@@ -31,7 +31,7 @@ require_once __DIR__ . '/../partials/header.php';
                                 <span class="input-group-text bg-dark border-secondary text-secondary" style="border-radius: 6px 0 0 6px;">
                                     <i class="fa-solid fa-magnifying-glass"></i>
                                 </span>
-                                <input type="text" name="q" class="form-control form-control-gomos" placeholder="Pesquisar por título, grupo muscular ou divisão (ex: Peito, ABC, Pernas)..." value="<?= htmlspecialchars($query) ?>" style="border-radius: 0; border-left: none;" minlength="2" required>
+                                <input type="text" name="q" class="form-control form-control-gomos" placeholder="Pesquisar por título, grupo muscular ou divisão (ex: Peito, ABC, Pernas)..." value="<?= e($query) ?>" style="border-radius: 0; border-left: none;" minlength="2" required>
                                 <button type="submit" class="btn btn-primary-gomos px-4" style="border-radius: 0 6px 6px 0;">
                                     <i class="fa-solid fa-search text-dark me-1"></i> BUSCAR
                                 </button>
@@ -148,7 +148,7 @@ require_once __DIR__ . '/../partials/header.php';
                             <div class="card-gomos p-5 text-center">
                                 <i class="fa-solid fa-user-xmark text-secondary mb-3" style="font-size: 3rem;"></i>
                                 <h4 class="text-white">NENHUM TREINO ENCONTRADO</h4>
-                                <p class="text-secondary mx-auto mb-4" style="max-width: 450px;">Nenhuma rotina contendo o termo "<strong><?= htmlspecialchars($query) ?></strong>" foi encontrada na rede.</p>
+                                <p class="text-secondary mx-auto mb-4" style="max-width: 450px;">Nenhuma rotina contendo o termo "<strong><?= e($query) ?></strong>" foi encontrada na rede.</p>
                                 <p class="small text-muted-gomos">Dica: Tente buscar por grupos musculares específicos (como Peito, Costas, Quadríceps) ou divisões de treino (ABC, A, B, Full Body).</p>
                             </div>
                         <?php endif; ?>

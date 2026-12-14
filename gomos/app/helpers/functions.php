@@ -5,8 +5,9 @@
 
 /**
  * Escapa um valor para saída em HTML (texto ou atributo).
- * Não recodifica entidades já existentes, pois parte dos dados é gravada
- * já sanitizada por Validator::sanitize.
+ * Os textos são gravados já com entidades por Validator::sanitize; por isso
+ * e() não recodifica entidades existentes: o dado sai escapado uma vez só,
+ * tanto o gravado antes quanto o novo. É o único escape usado nas views.
  */
 function e($valor) {
     return htmlspecialchars((string) $valor, ENT_QUOTES, 'UTF-8', false);

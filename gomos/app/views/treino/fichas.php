@@ -31,7 +31,7 @@ require_once __DIR__ . '/../partials/header.php';
                                     <!-- Cabeçalho da Ficha -->
                                     <div class="d-flex justify-content-between align-items-start border-bottom border-secondary pb-2 mb-3">
                                         <div>
-                                            <h4 class="text-orange fw-bold mb-1"><?= htmlspecialchars($t['titulo']) ?></h4>
+                                            <h4 class="text-orange fw-bold mb-1"><?= e($t['titulo']) ?></h4>
                                             <span class="text-secondary small">
                                                 Criado em <?= date('d/m/Y', strtotime($t['criado_em'])) ?> 
                                                 <?= $t['publico'] ? '• <span class="text-lime">Público</span>' : '• <span class="text-muted">Privado</span>' ?>
@@ -44,9 +44,9 @@ require_once __DIR__ . '/../partials/header.php';
 
                                     <!-- Detalhes Rápidos -->
                                     <div class="d-flex gap-2 mb-3">
-                                        <span class="badge bg-dark border border-secondary text-secondary py-1 px-3"><i class="fa-solid fa-dumbbell text-orange me-1"></i> Divisão: <?= htmlspecialchars($t['tipo_treino']) ?></span>
-                                        <span class="badge bg-dark border border-secondary text-secondary py-1 px-3"><i class="fa-solid fa-child text-lime me-1"></i> Grupo: <?= htmlspecialchars($t['grupo_muscular']) ?></span>
-                                        <span class="badge bg-dark border border-secondary text-secondary py-1 px-3"><i class="fa-solid fa-clock me-1"></i> <?= htmlspecialchars($t['duracao_minutos']) ?> min</span>
+                                        <span class="badge bg-dark border border-secondary text-secondary py-1 px-3"><i class="fa-solid fa-dumbbell text-orange me-1"></i> Divisão: <?= e($t['tipo_treino']) ?></span>
+                                        <span class="badge bg-dark border border-secondary text-secondary py-1 px-3"><i class="fa-solid fa-child text-lime me-1"></i> Grupo: <?= e($t['grupo_muscular']) ?></span>
+                                        <span class="badge bg-dark border border-secondary text-secondary py-1 px-3"><i class="fa-solid fa-clock me-1"></i> <?= e($t['duracao_minutos']) ?> min</span>
                                     </div>
 
                                     <!-- Exercícios Cadastrados -->
@@ -60,9 +60,9 @@ require_once __DIR__ . '/../partials/header.php';
                                                     <li class="list-group-item bg-transparent text-white-50 border-0 py-1 px-0 d-flex justify-content-between align-items-center small">
                                                         <div>
                                                             <i class="fa-solid fa-circle text-orange me-2" style="font-size: 0.45rem;"></i>
-                                                            <strong class="text-white"><?= htmlspecialchars($ex['nome_exercicio']) ?></strong>
+                                                            <strong class="text-white"><?= e($ex['nome_exercicio']) ?></strong>
                                                         </div>
-                                                        <span><?= htmlspecialchars($ex['series']) ?>x<?= htmlspecialchars($ex['repeticoes']) ?> • <span class="text-lime fw-semibold"><?= htmlspecialchars($ex['peso_kg']) ?> kg</span></span>
+                                                        <span><?= e($ex['series']) ?>x<?= e($ex['repeticoes']) ?> • <span class="text-lime fw-semibold"><?= e($ex['peso_kg']) ?> kg</span></span>
                                                     </li>
                                                 <?php endforeach; ?>
                                             </ul>

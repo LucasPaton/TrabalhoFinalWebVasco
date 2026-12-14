@@ -200,7 +200,7 @@ require_once __DIR__ . '/../partials/header.php';
                         new Chart(ctx, {
                             type: 'bar',
                             data: {
-                                labels: <?= json_encode([$treino1['titulo'], $treino2['titulo']], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
+                                labels: <?= json_encode([html_entity_decode($treino1['titulo'], ENT_QUOTES, 'UTF-8'), html_entity_decode($treino2['titulo'], ENT_QUOTES, 'UTF-8')], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
                                 datasets: [{
                                     label: 'Tonelagem Total Acumulada (Séries x Repetições x Carga)',
                                     data: [<?= e($volume1) ?>, <?= e($volume2) ?>],
