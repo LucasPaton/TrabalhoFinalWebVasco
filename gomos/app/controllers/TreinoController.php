@@ -195,6 +195,13 @@ class TreinoController {
         $usuario_id = Session::get('usuario_id');
 
         $treinoModel = new TreinoModel();
+        // Só curte treino público ou próprio (ficha privada de outro usuário não existe para ele)
+        if (!$treinoModel->buscarPorId($treino_id, $usuario_id)) {
+            http_response_code(404);
+            header('Content-Type: application/json');
+            echo json_encode(['status' => 'erro', 'mensagem' => 'Treino não encontrado.']);
+            exit();
+        }
         $resultado = $treinoModel->toggleCurtida($usuario_id, $treino_id);
 
         header('Content-Type: application/json');
@@ -212,6 +219,14 @@ class TreinoController {
         $treino_id = intval($id);
         $usuario_id = Session::get('usuario_id');
         $texto = Validator::sanitize($_POST['texto'] ?? '');
+
+        // Só comenta treino público ou próprio
+        $treinoModel = new TreinoModel();
+        if (!$treinoModel->buscarPorId($treino_id, $usuario_id)) {
+            Session::setFlash('danger', 'Treino não encontrado.');
+            header("Location: " . BASE_PATH . "/feed");
+            exit();
+        }
 
         if (empty($texto)) {
             Session::setFlash('danger', 'O comentário não pode estar vazio.');
