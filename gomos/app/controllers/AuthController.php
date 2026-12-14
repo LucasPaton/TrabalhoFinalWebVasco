@@ -42,6 +42,7 @@ class AuthController {
         $admin = $stmt_admin->fetch();
 
         if ($admin && password_verify($senha, $admin['senha'])) {
+            session_regenerate_id(true); // novo ID de sessão a cada login (evita fixação de sessão)
             Session::set('admin_id', $admin['id']);
             Session::set('admin_nome', $admin['nome']);
             Session::set('admin_email', $admin['email']);
@@ -62,6 +63,7 @@ class AuthController {
         }
 
         if ($usuario && password_verify($senha, $usuario['senha'])) {
+            session_regenerate_id(true); // novo ID de sessão a cada login (evita fixação de sessão)
             // Guarda dados básicos na sessão
             Session::set('usuario_id', $usuario['id']);
             Session::set('nome', $usuario['nome']);
@@ -307,6 +309,7 @@ class AuthController {
         $usuario_id = $usuarioModel->criar($dados);
 
         if ($usuario_id) {
+            session_regenerate_id(true);
             Session::set('usuario_id', $usuario_id);
             Session::set('nome', $nome);
             Session::set('username', $username);

@@ -18,6 +18,7 @@ require_once __DIR__ . '/../partials/navbar.php';
                     </div>
 
                     <form action="<?= $rootUrl ?>/login" method="POST">
+                        <?= csrf_field() ?>
                         <!-- E-mail ou Username -->
                         <div class="mb-3">
                             <label for="email" class="form-label text-muted-gomos">E-mail ou Username</label>

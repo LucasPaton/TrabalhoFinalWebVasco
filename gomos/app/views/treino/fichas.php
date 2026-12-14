@@ -31,28 +31,28 @@ require_once __DIR__ . '/../partials/header.php';
                                     <!-- Cabeçalho da Ficha -->
                                     <div class="d-flex justify-content-between align-items-start border-bottom border-secondary pb-2 mb-3">
                                         <div>
-                                            <h4 class="text-orange fw-bold mb-1"><?= htmlspecialchars($t['titulo']) ?></h4>
+                                            <h4 class="text-orange fw-bold mb-1"><?= e($t['titulo']) ?></h4>
                                             <span class="text-secondary small">
                                                 Criado em <?= date('d/m/Y', strtotime($t['criado_em'])) ?> 
                                                 <?= $t['publico'] ? '• <span class="text-lime">Público</span>' : '• <span class="text-muted">Privado</span>' ?>
                                             </span>
                                         </div>
-                                        <span class="badge badge-dificuldade badge-<?= $t['nivel_dificuldade'] ?>">
-                                            <?= strtoupper($t['nivel_dificuldade']) ?>
+                                        <span class="badge badge-dificuldade badge-<?= e($t['nivel_dificuldade']) ?>">
+                                            <?= e(strtoupper($t['nivel_dificuldade'])) ?>
                                         </span>
                                     </div>
 
                                     <!-- Detalhes Rápidos -->
                                     <div class="d-flex gap-2 mb-3">
-                                        <span class="badge bg-dark border border-secondary text-secondary py-1 px-3"><i class="fa-solid fa-dumbbell text-orange me-1"></i> Divisão: <?= htmlspecialchars($t['tipo_treino']) ?></span>
-                                        <span class="badge bg-dark border border-secondary text-secondary py-1 px-3"><i class="fa-solid fa-child text-lime me-1"></i> Grupo: <?= htmlspecialchars($t['grupo_muscular']) ?></span>
-                                        <span class="badge bg-dark border border-secondary text-secondary py-1 px-3"><i class="fa-solid fa-clock me-1"></i> <?= htmlspecialchars($t['duracao_minutos']) ?> min</span>
+                                        <span class="badge bg-dark border border-secondary text-secondary py-1 px-3"><i class="fa-solid fa-dumbbell text-orange me-1"></i> Divisão: <?= e($t['tipo_treino']) ?></span>
+                                        <span class="badge bg-dark border border-secondary text-secondary py-1 px-3"><i class="fa-solid fa-child text-lime me-1"></i> Grupo: <?= e($t['grupo_muscular']) ?></span>
+                                        <span class="badge bg-dark border border-secondary text-secondary py-1 px-3"><i class="fa-solid fa-clock me-1"></i> <?= e($t['duracao_minutos']) ?> min</span>
                                     </div>
 
                                     <!-- Exercícios Cadastrados -->
                                     <div class="mb-3">
                                         <h6 class="text-white border-bottom border-secondary pb-1 mb-2 small fw-bold uppercase">
-                                            <i class="fa-solid fa-list-check me-2 text-lime"></i> EXERCÍCIOS CADASTRADOS (<?= $t['total_exercicios'] ?>)
+                                            <i class="fa-solid fa-list-check me-2 text-lime"></i> EXERCÍCIOS CADASTRADOS (<?= e($t['total_exercicios']) ?>)
                                         </h6>
                                         <?php if (!empty($t['exercicios'])): ?>
                                             <ul class="list-group list-group-flush bg-transparent">
@@ -60,9 +60,9 @@ require_once __DIR__ . '/../partials/header.php';
                                                     <li class="list-group-item bg-transparent text-white-50 border-0 py-1 px-0 d-flex justify-content-between align-items-center small">
                                                         <div>
                                                             <i class="fa-solid fa-circle text-orange me-2" style="font-size: 0.45rem;"></i>
-                                                            <strong class="text-white"><?= htmlspecialchars($ex['nome_exercicio']) ?></strong>
+                                                            <strong class="text-white"><?= e($ex['nome_exercicio']) ?></strong>
                                                         </div>
-                                                        <span><?= htmlspecialchars($ex['series']) ?>x<?= htmlspecialchars($ex['repeticoes']) ?> • <span class="text-lime fw-semibold"><?= htmlspecialchars($ex['peso_kg']) ?> kg</span></span>
+                                                        <span><?= e($ex['series']) ?>x<?= e($ex['repeticoes']) ?> • <span class="text-lime fw-semibold"><?= e($ex['peso_kg']) ?> kg</span></span>
                                                     </li>
                                                 <?php endforeach; ?>
                                             </ul>
@@ -76,10 +76,10 @@ require_once __DIR__ . '/../partials/header.php';
                                 <div class="border-top border-secondary pt-3 mt-3">
                                     <div class="row g-2">
                                         <div class="col-sm-6">
-                                            <a href="<?= $rootUrl ?>/treino/iniciar/<?= $t['id'] ?>" class="btn btn-primary-gomos w-100 py-2 fw-bold"><i class="fa-solid fa-play text-dark me-2"></i> INICIAR TREINO</a>
+                                            <a href="<?= $rootUrl ?>/treino/iniciar/<?= e($t['id']) ?>" class="btn btn-primary-gomos w-100 py-2 fw-bold"><i class="fa-solid fa-play text-dark me-2"></i> INICIAR TREINO</a>
                                         </div>
                                         <div class="col-sm-6">
-                                            <a href="<?= $rootUrl ?>/treino/<?= $t['id'] ?>" class="btn btn-outline-gomos border-secondary text-secondary w-100 py-2"><i class="fa-solid fa-magnifying-glass me-2"></i> VER DETALHES</a>
+                                            <a href="<?= $rootUrl ?>/treino/<?= e($t['id']) ?>" class="btn btn-outline-gomos border-secondary text-secondary w-100 py-2"><i class="fa-solid fa-magnifying-glass me-2"></i> VER DETALHES</a>
                                         </div>
                                     </div>
                                 </div>

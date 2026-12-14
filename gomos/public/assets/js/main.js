@@ -47,6 +47,7 @@ $(document).ready(function() {
         $.ajax({
             url: rootPath + '/treino/curtir/' + treinoId,
             type: 'POST',
+            headers: { 'X-CSRF-Token': window.GOMOS_CSRF || '' },
             dataType: 'json',
             success: function(response) {
                 if (response.status === 'sucesso') {

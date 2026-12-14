@@ -78,16 +78,16 @@ $logadoId = \App\Helpers\Session::get('usuario_id');
                                             </td>
                                             <td>
                                                 <div class="d-flex align-items-center">
-                                                    <img src="<?= $root ?>/assets/img/<?= $atleta['foto_perfil'] ?>" alt="Avatar" class="rounded-circle me-3" style="width: 38px; height: 38px; object-fit: cover; border: 1.5px solid var(--accent-primary);">
+                                                    <img src="<?= $root ?>/assets/img/<?= e($atleta['foto_perfil']) ?>" alt="Avatar" class="rounded-circle me-3" style="width: 38px; height: 38px; object-fit: cover; border: 1.5px solid var(--accent-primary);">
                                                     <div>
-                                                        <span class="fw-bold d-block"><?= $atleta['nome'] ?> <?= $eh_logado ? '<span class="badge bg-orange text-dark ms-1" style="font-size: 0.65rem;">VOCÊ</span>' : '' ?></span>
-                                                        <span class="text-muted small">@<?= $atleta['username'] ?></span>
+                                                        <span class="fw-bold d-block"><?= e($atleta['nome']) ?> <?= $eh_logado ? '<span class="badge bg-orange text-dark ms-1" style="font-size: 0.65rem;">VOCÊ</span>' : '' ?></span>
+                                                        <span class="text-muted small">@<?= e($atleta['username']) ?></span>
                                                     </div>
                                                 </div>
                                             </td>
-                                            <td><?= $atleta['cidade'] ?> - <?= $atleta['estado'] ?></td>
-                                            <td class="text-center"><?= $atleta['total_treinos'] ?></td>
-                                            <td class="text-end fw-bold text-lime" style="font-family: 'Bebas Neue'; font-size: 1.25rem;"><?= $atleta['pontos_ranking'] ?> PTS</td>
+                                            <td><?= e($atleta['cidade']) ?> - <?= e($atleta['estado']) ?></td>
+                                            <td class="text-center"><?= e($atleta['total_treinos']) ?></td>
+                                            <td class="text-end fw-bold text-lime" style="font-family: 'Bebas Neue'; font-size: 1.25rem;"><?= e($atleta['pontos_ranking']) ?> PTS</td>
                                         </tr>
                                     <?php 
                                         $pos++;
@@ -141,16 +141,16 @@ $logadoId = \App\Helpers\Session::get('usuario_id');
                                                 </td>
                                                 <td>
                                                     <div class="d-flex align-items-center">
-                                                        <img src="<?= $root ?>/assets/img/<?= $atleta['foto_perfil'] ?>" alt="Avatar" class="rounded-circle me-3" style="width: 38px; height: 38px; object-fit: cover; border: 1.5px solid var(--accent-primary);">
+                                                        <img src="<?= $root ?>/assets/img/<?= e($atleta['foto_perfil']) ?>" alt="Avatar" class="rounded-circle me-3" style="width: 38px; height: 38px; object-fit: cover; border: 1.5px solid var(--accent-primary);">
                                                         <div>
-                                                            <span class="fw-bold d-block"><?= $atleta['nome'] ?> <?= $eh_logado ? '<span class="badge bg-orange text-dark ms-1" style="font-size: 0.65rem;">VOCÊ</span>' : '' ?></span>
-                                                            <span class="text-muted small">@<?= $atleta['username'] ?></span>
+                                                            <span class="fw-bold d-block"><?= e($atleta['nome']) ?> <?= $eh_logado ? '<span class="badge bg-orange text-dark ms-1" style="font-size: 0.65rem;">VOCÊ</span>' : '' ?></span>
+                                                            <span class="text-muted small">@<?= e($atleta['username']) ?></span>
                                                         </div>
                                                     </div>
                                                 </td>
-                                                <td><?= $atleta['cidade'] ?> - <?= $atleta['estado'] ?></td>
-                                                <td class="text-center"><?= $atleta['total_treinos'] ?></td>
-                                                <td class="text-end fw-bold text-lime" style="font-family: 'Bebas Neue'; font-size: 1.25rem;"><?= $atleta['pontos_ranking'] ?> PTS</td>
+                                                <td><?= e($atleta['cidade']) ?> - <?= e($atleta['estado']) ?></td>
+                                                <td class="text-center"><?= e($atleta['total_treinos']) ?></td>
+                                                <td class="text-end fw-bold text-lime" style="font-family: 'Bebas Neue'; font-size: 1.25rem;"><?= e($atleta['pontos_ranking']) ?> PTS</td>
                                             </tr>
                                         <?php 
                                             $pos++;
@@ -174,11 +174,11 @@ $logadoId = \App\Helpers\Session::get('usuario_id');
                             <div class="row g-3 align-items-end">
                                 <div class="col-md-5">
                                     <label for="cidade" class="form-label text-muted-gomos">Cidade</label>
-                                    <input type="text" name="cidade" id="cidade" class="form-control form-control-gomos" value="<?= $cidade ?>" placeholder="Ex: São Paulo">
+                                    <input type="text" name="cidade" id="cidade" class="form-control form-control-gomos" value="<?= e($cidade) ?>" placeholder="Ex: São Paulo">
                                 </div>
                                 <div class="col-md-4">
                                     <label for="estado" class="form-label text-muted-gomos">Estado (UF)</label>
-                                    <input type="text" name="estado" id="estado" class="form-control form-control-gomos" value="<?= $estado ?>" placeholder="Ex: SP" maxlength="2">
+                                    <input type="text" name="estado" id="estado" class="form-control form-control-gomos" value="<?= e($estado) ?>" placeholder="Ex: SP" maxlength="2">
                                 </div>
                                 <div class="col-md-3">
                                     <button type="submit" class="btn btn-primary-gomos w-100 py-3"><i class="fa-solid fa-search"></i> FILTRAR LOCAL</button>
@@ -188,7 +188,7 @@ $logadoId = \App\Helpers\Session::get('usuario_id');
                     </div>
 
                     <div class="card-gomos p-4">
-                        <h4 class="text-white mb-3">TOP ATLETAS — EM <?= strtoupper($cidade) ?> / <?= strtoupper($estado) ?></h4>
+                        <h4 class="text-white mb-3">TOP ATLETAS — EM <?= e(strtoupper($cidade)) ?> / <?= e(strtoupper($estado)) ?></h4>
                         <div class="table-responsive">
                             <table class="table table-dark table-hover table-striped align-middle m-0">
                                 <thead>
@@ -216,16 +216,16 @@ $logadoId = \App\Helpers\Session::get('usuario_id');
                                                 </td>
                                                 <td>
                                                     <div class="d-flex align-items-center">
-                                                        <img src="<?= $root ?>/assets/img/<?= $atleta['foto_perfil'] ?>" alt="Avatar" class="rounded-circle me-3" style="width: 38px; height: 38px; object-fit: cover; border: 1.5px solid var(--accent-primary);">
+                                                        <img src="<?= $root ?>/assets/img/<?= e($atleta['foto_perfil']) ?>" alt="Avatar" class="rounded-circle me-3" style="width: 38px; height: 38px; object-fit: cover; border: 1.5px solid var(--accent-primary);">
                                                         <div>
-                                                            <span class="fw-bold d-block"><?= $atleta['nome'] ?> <?= $eh_logado ? '<span class="badge bg-orange text-dark ms-1" style="font-size: 0.65rem;">VOCÊ</span>' : '' ?></span>
-                                                            <span class="text-muted small">@<?= $atleta['username'] ?></span>
+                                                            <span class="fw-bold d-block"><?= e($atleta['nome']) ?> <?= $eh_logado ? '<span class="badge bg-orange text-dark ms-1" style="font-size: 0.65rem;">VOCÊ</span>' : '' ?></span>
+                                                            <span class="text-muted small">@<?= e($atleta['username']) ?></span>
                                                         </div>
                                                     </div>
                                                 </td>
-                                                <td><?= $atleta['cidade'] ?> - <?= $atleta['estado'] ?></td>
-                                                <td class="text-center"><?= $atleta['total_treinos'] ?></td>
-                                                <td class="text-end fw-bold text-lime" style="font-family: 'Bebas Neue'; font-size: 1.25rem;"><?= $atleta['pontos_ranking'] ?> PTS</td>
+                                                <td><?= e($atleta['cidade']) ?> - <?= e($atleta['estado']) ?></td>
+                                                <td class="text-center"><?= e($atleta['total_treinos']) ?></td>
+                                                <td class="text-end fw-bold text-lime" style="font-family: 'Bebas Neue'; font-size: 1.25rem;"><?= e($atleta['pontos_ranking']) ?> PTS</td>
                                             </tr>
                                         <?php 
                                             $pos++;

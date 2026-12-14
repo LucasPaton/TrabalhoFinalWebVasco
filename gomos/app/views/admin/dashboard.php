@@ -27,31 +27,31 @@ $tabAtiva = $_GET['tab'] ?? 'dashboard';
             <div class="row g-3 mb-4">
                 <div class="col-md-2 col-6">
                     <div class="card-gomos text-center p-3 m-0">
-                        <h3 class="text-orange m-0" style="font-family: 'Bebas Neue';"><?= $totais['usuarios'] ?></h3>
+                        <h3 class="text-orange m-0" style="font-family: 'Bebas Neue';"><?= e($totais['usuarios']) ?></h3>
                         <span class="text-secondary small fw-bold">USUÁRIOS</span>
                     </div>
                 </div>
                 <div class="col-md-2 col-6">
                     <div class="card-gomos text-center p-3 m-0">
-                        <h3 class="text-lime m-0" style="font-family: 'Bebas Neue';"><?= $totais['treinos'] ?></h3>
+                        <h3 class="text-lime m-0" style="font-family: 'Bebas Neue';"><?= e($totais['treinos']) ?></h3>
                         <span class="text-secondary small fw-bold">TREINOS</span>
                     </div>
                 </div>
                 <div class="col-md-3 col-6">
                     <div class="card-gomos text-center p-3 m-0">
-                        <h3 class="text-orange m-0" style="font-family: 'Bebas Neue';"><?= $totais['academias'] ?></h3>
+                        <h3 class="text-orange m-0" style="font-family: 'Bebas Neue';"><?= e($totais['academias']) ?></h3>
                         <span class="text-secondary small fw-bold">ACADEMIAS</span>
                     </div>
                 </div>
                 <div class="col-md-3 col-6">
                     <div class="card-gomos text-center p-3 m-0">
-                        <h3 class="text-lime m-0" style="font-family: 'Bebas Neue';"><?= $totais['checkins'] ?></h3>
+                        <h3 class="text-lime m-0" style="font-family: 'Bebas Neue';"><?= e($totais['checkins']) ?></h3>
                         <span class="text-secondary small fw-bold">CHECK-INS</span>
                     </div>
                 </div>
                 <div class="col-md-2 col-6">
                     <div class="card-gomos text-center p-3 m-0">
-                        <h3 class="text-orange m-0" style="font-family: 'Bebas Neue';"><?= $totais['comentarios'] ?></h3>
+                        <h3 class="text-orange m-0" style="font-family: 'Bebas Neue';"><?= e($totais['comentarios']) ?></h3>
                         <span class="text-secondary small fw-bold">COMENTÁRIOS</span>
                     </div>
                 </div>
@@ -126,15 +126,15 @@ $tabAtiva = $_GET['tab'] ?? 'dashboard';
                                         <tr>
                                             <td>
                                                 <div class="d-flex align-items-center">
-                                                    <img src="<?= $root ?>/assets/img/<?= $u['foto_perfil'] ?>" alt="Avatar" class="rounded-circle me-3" style="width: 32px; height: 32px; object-fit: cover;">
+                                                    <img src="<?= $root ?>/assets/img/<?= e($u['foto_perfil']) ?>" alt="Avatar" class="rounded-circle me-3" style="width: 32px; height: 32px; object-fit: cover;">
                                                     <div>
-                                                        <strong class="text-white d-block"><?= $u['nome'] ?></strong>
-                                                        <span class="text-secondary small">@<?= $u['username'] ?></span>
+                                                        <strong class="text-white d-block"><?= e($u['nome']) ?></strong>
+                                                        <span class="text-secondary small">@<?= e($u['username']) ?></span>
                                                     </div>
                                                 </div>
                                             </td>
-                                            <td><?= $u['email'] ?></td>
-                                            <td><?= $u['cidade'] ?> - <?= $u['estado'] ?></td>
+                                            <td><?= e($u['email']) ?></td>
+                                            <td><?= e($u['cidade']) ?> - <?= e($u['estado']) ?></td>
                                             <td><?= date('d/m/Y', strtotime($u['criado_em'])) ?></td>
                                             <td class="text-center">
                                                 <span class="badge bg-<?= $u['ativo'] ? 'success' : 'danger' ?> text-dark">
@@ -144,14 +144,16 @@ $tabAtiva = $_GET['tab'] ?? 'dashboard';
                                             <td class="text-end">
                                                 <div class="d-flex justify-content-end gap-2">
                                                     <!-- Toggle Status -->
-                                                    <form action="<?= $rootUrl ?>/admin/usuarios/status/<?= $u['id'] ?>" method="POST" class="m-0">
+                                                    <form action="<?= $rootUrl ?>/admin/usuarios/status/<?= e($u['id']) ?>" method="POST" class="m-0">
+                                                        <?= csrf_field() ?>
                                                         <button type="submit" class="btn btn-outline-warning btn-sm" title="<?= $u['ativo'] ? 'Bloquear usuário' : 'Desbloquear usuário' ?>">
                                                             <i class="fa-solid <?= $u['ativo'] ? 'fa-user-slash' : 'fa-user-check' ?>"></i>
                                                         </button>
                                                     </form>
                                                     
                                                     <!-- Excluir -->
-                                                    <form action="<?= $rootUrl ?>/admin/usuarios/excluir/<?= $u['id'] ?>" method="POST" onsubmit="return confirm('Excluir permanentemente este usuário? Esta ação deletará todos os treinos vinculados.');" class="m-0">
+                                                    <form action="<?= $rootUrl ?>/admin/usuarios/excluir/<?= e($u['id']) ?>" method="POST" onsubmit="return confirm('Excluir permanentemente este usuário? Esta ação deletará todos os treinos vinculados.');" class="m-0">
+                                                        <?= csrf_field() ?>
                                                         <button type="submit" class="btn btn-outline-danger btn-sm"><i class="fa-solid fa-trash"></i></button>
                                                     </form>
                                                 </div>
@@ -172,6 +174,7 @@ $tabAtiva = $_GET['tab'] ?? 'dashboard';
                             <div class="card-gomos p-3 mb-4">
                                 <h4 class="text-white border-bottom border-secondary pb-2 mb-3">CADASTRAR ACADEMIA</h4>
                                 <form action="<?= $rootUrl ?>/admin/academias/criar" method="POST" enctype="multipart/form-data">
+                                    <?= csrf_field() ?>
                                     <div class="mb-2">
                                         <label class="form-label text-secondary small m-0">Nome da Academia *</label>
                                         <input type="text" name="nome" class="form-control form-control-gomos form-control-sm" required>
@@ -237,15 +240,15 @@ $tabAtiva = $_GET['tab'] ?? 'dashboard';
                                                 <tr>
                                                     <td>
                                                         <div class="d-flex align-items-center">
-                                                            <img src="<?= $root ?>/assets/img/<?= $ac['foto'] ?>" alt="Academia" class="rounded me-3" style="width: 38px; height: 38px; object-fit: cover;">
+                                                            <img src="<?= $root ?>/assets/img/<?= e($ac['foto']) ?>" alt="Academia" class="rounded me-3" style="width: 38px; height: 38px; object-fit: cover;">
                                                             <div>
-                                                                <strong class="text-white d-block"><?= $ac['nome'] ?></strong>
-                                                                <span class="text-secondary small"><?= $ac['endereco'] ?></span>
+                                                                <strong class="text-white d-block"><?= e($ac['nome']) ?></strong>
+                                                                <span class="text-secondary small"><?= e($ac['endereco']) ?></span>
                                                             </div>
                                                         </div>
                                                     </td>
-                                                    <td><?= $ac['cidade'] ?> - <?= $ac['estado'] ?></td>
-                                                    <td><?= $ac['total_membros'] ?></td>
+                                                    <td><?= e($ac['cidade']) ?> - <?= e($ac['estado']) ?></td>
+                                                    <td><?= e($ac['total_membros']) ?></td>
                                                     <td class="text-center">
                                                         <span class="badge bg-<?= $ac['verificada'] ? 'success' : 'secondary' ?> text-dark">
                                                             <?= $ac['verificada'] ? 'VERIFICADA' : 'COMUM' ?>
@@ -254,9 +257,9 @@ $tabAtiva = $_GET['tab'] ?? 'dashboard';
                                                     <td class="text-end">
                                                         <div class="d-flex justify-content-end gap-2">
                                                             <!-- Toggle Verification -->
-                                                            <a href="<?= $rootUrl ?>/admin/academias/verificar?id=<?= $ac['id'] ?>" class="btn btn-outline-warning btn-sm" title="Toggle Verificação"><i class="fa-solid fa-certificate"></i></a>
+                                                            <a href="<?= $rootUrl ?>/admin/academias/verificar?id=<?= e($ac['id']) ?>" class="btn btn-outline-warning btn-sm" title="Toggle Verificação"><i class="fa-solid fa-certificate"></i></a>
                                                             <!-- Delete -->
-                                                            <a href="<?= $rootUrl ?>/admin/academias/excluir?id=<?= $ac['id'] ?>" class="btn btn-outline-danger btn-sm" onclick="return confirm('Deseja realmente remover esta academia?');"><i class="fa-solid fa-trash"></i></a>
+                                                            <a href="<?= $rootUrl ?>/admin/academias/excluir?id=<?= e($ac['id']) ?>" class="btn btn-outline-danger btn-sm" onclick="return confirm('Deseja realmente remover esta academia?');"><i class="fa-solid fa-trash"></i></a>
                                                         </div>
                                                     </td>
                                                 </tr>
@@ -277,6 +280,7 @@ $tabAtiva = $_GET['tab'] ?? 'dashboard';
                             <div class="card-gomos p-3 mb-4">
                                 <h4 class="text-white border-bottom border-secondary pb-2 mb-3">CADASTRAR EXERCÍCIO</h4>
                                 <form action="<?= $rootUrl ?>/admin/exercicios/criar" method="POST" enctype="multipart/form-data">
+                                    <?= csrf_field() ?>
                                     <div class="mb-2">
                                         <label class="form-label text-secondary small m-0">Nome do Exercício *</label>
                                         <input type="text" name="nome" class="form-control form-control-gomos form-control-sm" required>
@@ -326,12 +330,12 @@ $tabAtiva = $_GET['tab'] ?? 'dashboard';
                                                 <tr>
                                                     <td>
                                                         <div class="d-flex align-items-center">
-                                                            <img src="<?= $root ?>/assets/img/<?= $ex['imagem'] ?>" alt="Exercício" class="rounded me-3" style="width: 36px; height: 36px; object-fit: cover;">
-                                                            <strong><?= $ex['nome'] ?></strong>
+                                                            <img src="<?= $root ?>/assets/img/<?= e($ex['imagem']) ?>" alt="Exercício" class="rounded me-3" style="width: 36px; height: 36px; object-fit: cover;">
+                                                            <strong><?= e($ex['nome']) ?></strong>
                                                         </div>
                                                     </td>
-                                                    <td><?= $ex['grupo_muscular'] ?></td>
-                                                    <td><?= $ex['equipamento'] ?: '-' ?></td>
+                                                    <td><?= e($ex['grupo_muscular']) ?></td>
+                                                    <td><?= e($ex['equipamento'] ?: '-') ?></td>
                                                     <td class="text-center">
                                                         <span class="badge bg-<?= $ex['aprovado'] ? 'success' : 'warning' ?> text-dark">
                                                             <?= $ex['aprovado'] ? 'APROVADO' : 'PENDENTE' ?>
@@ -340,9 +344,9 @@ $tabAtiva = $_GET['tab'] ?? 'dashboard';
                                                     <td class="text-end">
                                                         <div class="d-flex justify-content-end gap-2">
                                                             <!-- Toggle status aprovação -->
-                                                            <a href="<?= $rootUrl ?>/admin/exercicios/aprovar?id=<?= $ex['id'] ?>" class="btn btn-outline-warning btn-sm" title="Toggle Aprovação"><i class="fa-solid fa-circle-check"></i></a>
+                                                            <a href="<?= $rootUrl ?>/admin/exercicios/aprovar?id=<?= e($ex['id']) ?>" class="btn btn-outline-warning btn-sm" title="Toggle Aprovação"><i class="fa-solid fa-circle-check"></i></a>
                                                             <!-- Delete -->
-                                                            <a href="<?= $rootUrl ?>/admin/exercicios/excluir?id=<?= $ex['id'] ?>" class="btn btn-outline-danger btn-sm" onclick="return confirm('Deseja realmente remover do catálogo?');"><i class="fa-solid fa-trash"></i></a>
+                                                            <a href="<?= $rootUrl ?>/admin/exercicios/excluir?id=<?= e($ex['id']) ?>" class="btn btn-outline-danger btn-sm" onclick="return confirm('Deseja realmente remover do catálogo?');"><i class="fa-solid fa-trash"></i></a>
                                                         </div>
                                                     </td>
                                                 </tr>
@@ -363,6 +367,7 @@ $tabAtiva = $_GET['tab'] ?? 'dashboard';
                             <div class="card-gomos p-3 mb-4">
                                 <h4 class="text-white border-bottom border-secondary pb-2 mb-3">NOVA CONQUISTA</h4>
                                 <form action="<?= $rootUrl ?>/admin/conquistas/criar" method="POST" enctype="multipart/form-data">
+                                    <?= csrf_field() ?>
                                     <div class="mb-2">
                                         <label class="form-label text-secondary small m-0">Nome do Badge *</label>
                                         <input type="text" name="nome" class="form-control form-control-gomos form-control-sm" required>
@@ -392,11 +397,11 @@ $tabAtiva = $_GET['tab'] ?? 'dashboard';
                                     <?php foreach ($conquistas as $conq): ?>
                                         <div class="col-md-6">
                                             <div class="card bg-dark border border-secondary p-3 d-flex flex-row align-items-center gap-3">
-                                                <img src="<?= $root ?>/assets/img/<?= $conq['icone'] ?>" alt="Badge Icon" class="rounded" style="width: 50px; height: 50px; object-fit: cover;">
+                                                <img src="<?= $root ?>/assets/img/<?= e($conq['icone']) ?>" alt="Badge Icon" class="rounded" style="width: 50px; height: 50px; object-fit: cover;">
                                                 <div>
-                                                    <h6 class="text-orange m-0 fw-bold"><?= $conq['nome'] ?></h6>
-                                                    <p class="text-secondary small m-0 mb-1"><?= $conq['descricao'] ?></p>
-                                                    <span class="badge bg-lime text-dark fw-bold" style="font-size: 0.65rem;">Concede +<?= $conq['pontos_necessarios'] ?> PTS</span>
+                                                    <h6 class="text-orange m-0 fw-bold"><?= e($conq['nome']) ?></h6>
+                                                    <p class="text-secondary small m-0 mb-1"><?= e($conq['descricao']) ?></p>
+                                                    <span class="badge bg-lime text-dark fw-bold" style="font-size: 0.65rem;">Concede +<?= e($conq['pontos_necessarios']) ?> PTS</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -427,11 +432,11 @@ $tabAtiva = $_GET['tab'] ?? 'dashboard';
                                     <?php foreach ($treinos as $tr): ?>
                                         <tr>
                                             <td>
-                                                <strong class="text-orange"><a href="<?= $rootUrl ?>/treino/<?= $tr['id'] ?>" class="text-orange text-decoration-none" target="_blank"><?= $tr['titulo'] ?></a></strong>
-                                                <span class="text-secondary d-block small text-truncate" style="max-width: 300px;"><?= $tr['descricao'] ?></span>
+                                                <strong class="text-orange"><a href="<?= $rootUrl ?>/treino/<?= e($tr['id']) ?>" class="text-orange text-decoration-none" target="_blank"><?= e($tr['titulo']) ?></a></strong>
+                                                <span class="text-secondary d-block small text-truncate" style="max-width: 300px;"><?= e($tr['descricao']) ?></span>
                                             </td>
-                                            <td><a href="<?= $rootUrl ?>/perfil/<?= $tr['username'] ?>" class="text-white text-decoration-none">@<?= $tr['username'] ?></a></td>
-                                            <td><?= $tr['tipo_treino'] ?> • <?= $tr['grupo_muscular'] ?></td>
+                                            <td><a href="<?= $rootUrl ?>/perfil/<?= e($tr['username']) ?>" class="text-white text-decoration-none">@<?= e($tr['username']) ?></a></td>
+                                            <td><?= e($tr['tipo_treino']) ?> • <?= e($tr['grupo_muscular']) ?></td>
                                             <td><?= date('d/m/Y H:i', strtotime($tr['criado_em'])) ?></td>
                                             <td class="text-center">
                                                 <span class="badge bg-<?= $tr['publico'] ? 'lime' : 'secondary' ?> text-dark">
@@ -440,7 +445,8 @@ $tabAtiva = $_GET['tab'] ?? 'dashboard';
                                             </td>
                                             <td class="text-end">
                                                 <!-- Deletar treino inadequado -->
-                                                <form action="<?= $rootUrl ?>/admin/treino/excluir/<?= $tr['id'] ?>" method="POST" onsubmit="return confirm('ATENÇÃO: Deseja excluir permanentemente este treino por violação de termos de uso?');" class="m-0">
+                                                <form action="<?= $rootUrl ?>/admin/treino/excluir/<?= e($tr['id']) ?>" method="POST" onsubmit="return confirm('ATENÇÃO: Deseja excluir permanentemente este treino por violação de termos de uso?');" class="m-0">
+                                                    <?= csrf_field() ?>
                                                     <button type="submit" class="btn btn-outline-danger btn-sm" title="Remover Conteúdo Inadequado"><i class="fa-solid fa-trash-can"></i> REMOVER</button>
                                                 </form>
                                             </td>

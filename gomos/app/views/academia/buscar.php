@@ -31,13 +31,13 @@ $usuarioAcademiaId = \App\Helpers\Session::get('academia_id');
                         <form action="<?= $rootUrl ?>/academias" method="GET">
                             <div class="row g-2">
                                 <div class="col-md-5">
-                                    <input type="text" name="nome" class="form-control form-control-gomos" placeholder="Buscar unidade..." value="<?= isset($_GET['nome']) ? htmlspecialchars($_GET['nome']) : '' ?>">
+                                    <input type="text" name="nome" class="form-control form-control-gomos" placeholder="Buscar unidade..." value="<?= e(isset($_GET['nome']) ? e($_GET['nome']) : '') ?>">
                                 </div>
                                 <div class="col-md-4 col-7">
-                                    <input type="text" name="cidade" class="form-control form-control-gomos" placeholder="Cidade..." value="<?= isset($_GET['cidade']) ? htmlspecialchars($_GET['cidade']) : '' ?>">
+                                    <input type="text" name="cidade" class="form-control form-control-gomos" placeholder="Cidade..." value="<?= e(isset($_GET['cidade']) ? e($_GET['cidade']) : '') ?>">
                                 </div>
                                 <div class="col-md-2 col-3">
-                                    <input type="text" name="estado" class="form-control form-control-gomos" placeholder="UF" maxlength="2" value="<?= isset($_GET['estado']) ? htmlspecialchars($_GET['estado']) : '' ?>">
+                                    <input type="text" name="estado" class="form-control form-control-gomos" placeholder="UF" maxlength="2" value="<?= e(isset($_GET['estado']) ? e($_GET['estado']) : '') ?>">
                                 </div>
                                 <div class="col-md-1 col-2">
                                     <button type="submit" class="btn btn-primary-gomos w-100 p-2 text-center" style="height: 100%; display: flex; align-items: center; justify-content: center;"><i class="fa-solid fa-search"></i></button>
@@ -53,24 +53,24 @@ $usuarioAcademiaId = \App\Helpers\Session::get('academia_id');
                                 <div class="col-md-12">
                                     <div class="card-gomos p-3 m-0 d-flex flex-sm-row gap-3 align-items-center justify-content-between">
                                         <div class="d-flex align-items-center gap-3">
-                                            <img src="<?= $root ?>/assets/img/<?= $ac['foto'] ?>" alt="Academia" class="rounded" style="width: 70px; height: 70px; object-fit: cover; border: 1px solid var(--border-color);">
+                                            <img src="<?= $root ?>/assets/img/<?= e($ac['foto']) ?>" alt="Academia" class="rounded" style="width: 70px; height: 70px; object-fit: cover; border: 1px solid var(--border-color);">
                                             <div>
                                                 <h5 class="text-white m-0 fw-bold">
-                                                    <?= $ac['nome'] ?>
+                                                    <?= e($ac['nome']) ?>
                                                     <?php if ($ac['verificada']): ?>
                                                         <span class="text-lime" style="font-size: 0.85rem;" title="Academia Verificada GOMOS"><i class="fa-solid fa-circle-check"></i></span>
                                                     <?php endif; ?>
                                                 </h5>
-                                                <p class="text-secondary small m-0"><?= $ac['endereco'] ?>, <?= $ac['cidade'] ?> - <?= $ac['estado'] ?></p>
+                                                <p class="text-secondary small m-0"><?= e($ac['endereco']) ?>, <?= e($ac['cidade']) ?> - <?= e($ac['estado']) ?></p>
                                                 
                                                 <!-- Avaliações e Membros -->
                                                 <div class="d-flex align-items-center gap-3 mt-1 small text-secondary">
-                                                    <span class="text-warning"><i class="fa-solid fa-star"></i> <?= $ac['avaliacao_media'] ?></span>
-                                                    <span><i class="fa-solid fa-user-group text-orange"></i> <?= $ac['total_membros'] ?> Membros</span>
+                                                    <span class="text-warning"><i class="fa-solid fa-star"></i> <?= e($ac['avaliacao_media']) ?></span>
+                                                    <span><i class="fa-solid fa-user-group text-orange"></i> <?= e($ac['total_membros']) ?> Membros</span>
                                                 </div>
                                             </div>
                                         </div>
-                                        <a href="<?= $rootUrl ?>/academias?id=<?= $ac['id'] ?>" class="btn btn-outline-gomos btn-sm border-secondary text-secondary py-2">VER PERFIL</a>
+                                        <a href="<?= $rootUrl ?>/academias?id=<?= e($ac['id']) ?>" class="btn btn-outline-gomos btn-sm border-secondary text-secondary py-2">VER PERFIL</a>
                                     </div>
                                 </div>
                             <?php endforeach; ?>
@@ -91,16 +91,16 @@ $usuarioAcademiaId = \App\Helpers\Session::get('academia_id');
                         <!-- Perfil da Academia Selecionada -->
                         <div class="card-gomos mb-4 p-4">
                             <div class="text-center mb-3">
-                                <img src="<?= $root ?>/assets/img/<?= $academia['foto'] ?>" alt="Academia" class="rounded w-100 mb-3" style="max-height: 200px; object-fit: cover; border: 1.5px solid var(--border-color);">
-                                <h3 class="text-white fw-bold m-0"><?= $academia['nome'] ?></h3>
-                                <p class="text-secondary small m-0"><?= $academia['endereco'] ?>, <?= $academia['cidade'] ?> - <?= $academia['estado'] ?></p>
+                                <img src="<?= $root ?>/assets/img/<?= e($academia['foto']) ?>" alt="Academia" class="rounded w-100 mb-3" style="max-height: 200px; object-fit: cover; border: 1.5px solid var(--border-color);">
+                                <h3 class="text-white fw-bold m-0"><?= e($academia['nome']) ?></h3>
+                                <p class="text-secondary small m-0"><?= e($academia['endereco']) ?>, <?= e($academia['cidade']) ?> - <?= e($academia['estado']) ?></p>
                             </div>
 
                             <!-- Contatos/Links -->
                             <div class="border-top border-bottom border-secondary py-3 my-3 small text-secondary" style="border-style: dashed !important;">
-                                <div class="mb-2"><i class="fa-solid fa-phone me-2 text-orange"></i> <?= $academia['telefone'] ?: 'Não cadastrado' ?></div>
-                                <div class="mb-2"><i class="fa-solid fa-globe me-2 text-lime"></i> <?= $academia['site'] ? '<a href="' . $academia['site'] . '" target="_blank" class="text-lime">' . $academia['site'] . '</a>' : 'Não cadastrado' ?></div>
-                                <div><i class="fa-solid fa-location-crosshairs me-2 text-orange"></i> CEP: <?= $academia['cep'] ?></div>
+                                <div class="mb-2"><i class="fa-solid fa-phone me-2 text-orange"></i> <?= e($academia['telefone'] ?: 'Não cadastrado') ?></div>
+                                <div class="mb-2"><i class="fa-solid fa-globe me-2 text-lime"></i> <?php if (preg_match('#^https?://#i', (string) $academia['site'])): ?><a href="<?= e($academia['site']) ?>" target="_blank" rel="noopener" class="text-lime"><?= e($academia['site']) ?></a><?php else: ?>Não cadastrado<?php endif; ?></div>
+                                <div><i class="fa-solid fa-location-crosshairs me-2 text-orange"></i> CEP: <?= e($academia['cep']) ?></div>
                             </div>
 
                             <!-- Frequência / Ações de Vínculo -->
@@ -108,7 +108,8 @@ $usuarioAcademiaId = \App\Helpers\Session::get('academia_id');
                                 <?php if ($usuarioAcademiaId == $academia['id']): ?>
                                     <button class="btn btn-outline-secondary w-100 py-3" disabled><i class="fa-solid fa-house-chimney text-lime"></i> ESTA É SUA UNIDADE</button>
                                 <?php else: ?>
-                                    <form action="<?= $rootUrl ?>/academias/vincular/<?= $academia['id'] ?>" method="POST" class="w-100 m-0">
+                                    <form action="<?= $rootUrl ?>/academias/vincular/<?= e($academia['id']) ?>" method="POST" class="w-100 m-0">
+                                        <?= csrf_field() ?>
                                         <button type="submit" class="btn btn-secondary-gomos text-dark w-100 py-3"><i class="fa-solid fa-house-laptop"></i> DEFINIR COMO MINHA UNIDADE</button>
                                     </form>
                                 <?php endif; ?>
@@ -127,15 +128,15 @@ $usuarioAcademiaId = \App\Helpers\Session::get('academia_id');
                                         <?php foreach ($membros as $m): ?>
                                             <li class="d-flex align-items-center justify-content-between py-2 border-bottom border-secondary" style="border-style: dotted !important;">
                                                 <div class="d-flex align-items-center">
-                                                    <a href="<?= $rootUrl ?>/perfil/<?= $m['username'] ?>">
-                                                        <img src="<?= $root ?>/assets/img/<?= $m['foto_perfil'] ?>" alt="Avatar" class="rounded-circle me-3" style="width: 34px; height: 34px; object-fit: cover; border: 1.5px solid var(--accent-primary)">
+                                                    <a href="<?= $rootUrl ?>/perfil/<?= e($m['username']) ?>">
+                                                        <img src="<?= $root ?>/assets/img/<?= e($m['foto_perfil']) ?>" alt="Avatar" class="rounded-circle me-3" style="width: 34px; height: 34px; object-fit: cover; border: 1.5px solid var(--accent-primary)">
                                                     </a>
                                                     <div>
-                                                        <h6 class="m-0 text-white"><a href="<?= $rootUrl ?>/perfil/<?= $m['username'] ?>" class="text-decoration-none text-white fw-bold"><?= $m['nome'] ?></a></h6>
-                                                        <small class="text-secondary">@<?= $m['username'] ?></small>
+                                                        <h6 class="m-0 text-white"><a href="<?= $rootUrl ?>/perfil/<?= e($m['username']) ?>" class="text-decoration-none text-white fw-bold"><?= e($m['nome']) ?></a></h6>
+                                                        <small class="text-secondary">@<?= e($m['username']) ?></small>
                                                     </div>
                                                 </div>
-                                                <span class="badge badge-dificuldade badge-iniciante" style="font-size: 0.65rem;"><?= $m['pontos_ranking'] ?> PTS</span>
+                                                <span class="badge badge-dificuldade badge-iniciante" style="font-size: 0.65rem;"><?= e($m['pontos_ranking']) ?> PTS</span>
                                             </li>
                                         <?php endforeach; ?>
                                     </ul>
@@ -160,15 +161,15 @@ $usuarioAcademiaId = \App\Helpers\Session::get('academia_id');
                                     <div class="ranking-list-item d-flex align-items-center justify-content-between">
                                         <div class="d-flex align-items-center">
                                             <span class="ranking-position text-secondary" style="font-family: 'Bebas Neue';">
-                                                #<?= $pos ?>
+                                                #<?= e($pos) ?>
                                             </span>
-                                            <img src="<?= $root ?>/assets/img/<?= $pop['foto'] ?>" alt="Avatar" class="ranking-avatar ms-2 me-3 rounded">
+                                            <img src="<?= $root ?>/assets/img/<?= e($pop['foto']) ?>" alt="Avatar" class="ranking-avatar ms-2 me-3 rounded">
                                             <div>
-                                                <h6 class="m-0"><a href="<?= $rootUrl ?>/academias?id=<?= $pop['id'] ?>" class="text-decoration-none text-white fw-bold"><?= $pop['nome'] ?></a></h6>
-                                                <small class="text-muted-gomos"><?= $pop['cidade'] ?> - <?= $pop['estado'] ?></small>
+                                                <h6 class="m-0"><a href="<?= $rootUrl ?>/academias?id=<?= e($pop['id']) ?>" class="text-decoration-none text-white fw-bold"><?= e($pop['nome']) ?></a></h6>
+                                                <small class="text-muted-gomos"><?= e($pop['cidade']) ?> - <?= e($pop['estado']) ?></small>
                                             </div>
                                         </div>
-                                        <span class="badge badge-dificuldade badge-iniciante" style="font-size: 0.75rem;"><i class="fa-solid fa-location-arrow"></i> <?= $pop['total_checkins'] ?? 0 ?> CHECK-INS</span>
+                                        <span class="badge badge-dificuldade badge-iniciante" style="font-size: 0.75rem;"><i class="fa-solid fa-location-arrow"></i> <?= e($pop['total_checkins'] ?? 0) ?> CHECK-INS</span>
                                     </div>
                                 <?php 
                                     $pos++;
@@ -197,10 +198,11 @@ $usuarioAcademiaId = \App\Helpers\Session::get('academia_id');
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form action="<?= $rootUrl ?>/academias/checkin" method="POST">
-                <input type="hidden" name="academia_id" value="<?= $academia['id'] ?>">
+                <?= csrf_field() ?>
+                <input type="hidden" name="academia_id" value="<?= e($academia['id']) ?>">
                 
                 <div class="modal-body">
-                    <p class="small text-secondary mb-3">Qual treino você vai realizar hoje na <strong><?= $academia['nome'] ?></strong>?</p>
+                    <p class="small text-secondary mb-3">Qual treino você vai realizar hoje na <strong><?= e($academia['nome']) ?></strong>?</p>
                     
                     <!-- Vincular Treino -->
                     <div class="mb-3">
@@ -208,7 +210,7 @@ $usuarioAcademiaId = \App\Helpers\Session::get('academia_id');
                         <select name="treino_id" id="treino_id" class="form-select form-select-gomos">
                             <option value="">Apenas marcar presença (Sem treino associado)</option>
                             <?php foreach ($meus_treinos as $mt): ?>
-                                <option value="<?= $mt['id'] ?>"><?= $mt['titulo'] ?> (Grupo: <?= $mt['grupo_muscular'] ?>)</option>
+                                <option value="<?= e($mt['id']) ?>"><?= e($mt['titulo']) ?> (Grupo: <?= e($mt['grupo_muscular']) ?>)</option>
                             <?php endforeach; ?>
                         </select>
                     </div>

@@ -139,9 +139,6 @@ class TreinoController {
         $usuario_id = Session::get('usuario_id');
 
         $treinoModel = new TreinoModel();
-        
-        // Incrementar contagem de visualizações
-        $treinoModel->incrementarVisualizacoes($id);
 
         $treino = $treinoModel->buscarPorId($id, $usuario_id);
 
@@ -150,6 +147,9 @@ class TreinoController {
             header("Location: " . BASE_PATH . "/feed");
             exit();
         }
+
+        // Incrementar contagem de visualizações
+        $treinoModel->incrementarVisualizacoes($id);
 
         // Tabela de exercícios do treino
         $exercicios = $treinoModel->buscarExercicios($id);
@@ -195,6 +195,13 @@ class TreinoController {
         $usuario_id = Session::get('usuario_id');
 
         $treinoModel = new TreinoModel();
+        // Só curte treino público ou próprio (ficha privada de outro usuário não existe para ele)
+        if (!$treinoModel->buscarPorId($treino_id, $usuario_id)) {
+            http_response_code(404);
+            header('Content-Type: application/json');
+            echo json_encode(['status' => 'erro', 'mensagem' => 'Treino não encontrado.']);
+            exit();
+        }
         $resultado = $treinoModel->toggleCurtida($usuario_id, $treino_id);
 
         header('Content-Type: application/json');
@@ -212,6 +219,14 @@ class TreinoController {
         $treino_id = intval($id);
         $usuario_id = Session::get('usuario_id');
         $texto = Validator::sanitize($_POST['texto'] ?? '');
+
+        // Só comenta treino público ou próprio
+        $treinoModel = new TreinoModel();
+        if (!$treinoModel->buscarPorId($treino_id, $usuario_id)) {
+            Session::setFlash('danger', 'Treino não encontrado.');
+            header("Location: " . BASE_PATH . "/feed");
+            exit();
+        }
 
         if (empty($texto)) {
             Session::setFlash('danger', 'O comentário não pode estar vazio.');
@@ -277,8 +292,8 @@ class TreinoController {
         $volume2 = 0;
 
         if ($t1_id && $t2_id) {
-            $treino1 = $treinoModel->buscarPorId($t1_id);
-            $treino2 = $treinoModel->buscarPorId($t2_id);
+            $treino1 = $treinoModel->buscarPorId($t1_id, $usuario_logado_id);
+            $treino2 = $treinoModel->buscarPorId($t2_id, $usuario_logado_id);
 
             if ($treino1 && $treino2) {
                 $exercicios1 = $treinoModel->buscarExercicios($t1_id);
@@ -446,10 +461,10 @@ class TreinoController {
         }
         
         $duracao_minutos = intval($_POST['duracao_minutos'] ?? 0);
-        $observacao_usuario = trim($_POST['observacao'] ?? '');
+        $observacao_usuario = Validator::sanitize($_POST['observacao'] ?? '');
         
         $treinoModel = new TreinoModel();
-        $treino = $treinoModel->buscarPorId($id);
+        $treino = $treinoModel->buscarPorId($id, $usuario_id);
         
         if (!$treino) {
             header('Content-Type: application/json');
@@ -479,7 +494,22 @@ class TreinoController {
         }
 
         // 2. Coletar e decodificar os exercícios realizados
-        $exercicios_recebidos = json_decode($_POST['exercicios'] ?? '[]', true);
+        // Mesma sanitização usada em salvar(): o JSON vem do navegador e não é confiável
+        $exercicios_recebidos = [];
+        $json = json_decode($_POST['exercicios'] ?? '[]', true);
+        foreach (is_array($json) ? $json : [] as $ex) {
+            if (!is_array($ex) || empty($ex['nome_exercicio']) || !is_string($ex['nome_exercicio'])) {
+                continue;
+            }
+            $exercicios_recebidos[] = [
+                'nome_exercicio' => Validator::sanitize($ex['nome_exercicio']),
+                'series' => Validator::sanitizeInt($ex['series'] ?? 3),
+                'repeticoes' => Validator::sanitize((string) ($ex['repeticoes'] ?? '10')),
+                'peso_kg' => Validator::sanitizeFloat($ex['peso_kg'] ?? 0),
+                'descanso_segundos' => Validator::sanitizeInt($ex['descanso_segundos'] ?? 60),
+                'observacoes' => Validator::sanitize((string) ($ex['observacoes'] ?? ''))
+            ];
+        }
         if (empty($exercicios_recebidos)) {
             // Fallback: se nenhuma série foi marcada, copia do treino original
             $exercicios_originais = $treinoModel->buscarExercicios($id);

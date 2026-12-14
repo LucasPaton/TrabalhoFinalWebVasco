@@ -1,5 +1,5 @@
 <?php 
-$pageTitle = "Treino Ativo: " . htmlspecialchars($treino['titulo']);
+$pageTitle = "Treino Ativo: " . $treino['titulo'];
 $root = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME']));
 $rootUrl = rtrim($root, '/public');
 require_once __DIR__ . '/../partials/header.php';
@@ -117,7 +117,7 @@ require_once __DIR__ . '/../partials/header.php';
                 <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
                     <div>
                         <span class="badge badge-iniciante mb-1 uppercase">TREINO ATIVO <i class="fa-solid fa-circle-play text-lime ms-1 animate-pulse"></i></span>
-                        <h3 class="text-white fw-bold m-0 text-truncate" style="max-width: 350px;"><?= htmlspecialchars($treino['titulo']) ?></h3>
+                        <h3 class="text-white fw-bold m-0 text-truncate" style="max-width: 350px;"><?= e($treino['titulo']) ?></h3>
                     </div>
                     
                     <!-- Timer do Treino -->
@@ -141,17 +141,17 @@ require_once __DIR__ . '/../partials/header.php';
                     <form id="form-tracker-treino">
                         <?php if (!empty($exercicios)): ?>
                             <?php foreach ($exercicios as $eIdx => $ex): ?>
-                                <div class="exercise-tracker-card" data-descanso="<?= htmlspecialchars($ex['descanso_segundos']) ?>">
+                                <div class="exercise-tracker-card" data-descanso="<?= e($ex['descanso_segundos']) ?>">
                                     <div class="d-flex justify-content-between align-items-start border-bottom border-secondary pb-2 mb-3">
                                         <div>
                                             <h5 class="text-white fw-bold mb-0">
-                                                <span class="text-orange me-2"><?= $eIdx + 1 ?>.</span> 
-                                                <?= htmlspecialchars($ex['nome_exercicio']) ?>
+                                                <span class="text-orange me-2"><?= e($eIdx + 1) ?>.</span> 
+                                                <?= e($ex['nome_exercicio']) ?>
                                             </h5>
                                             <span class="text-secondary small">
-                                                <i class="fa-solid fa-clock text-muted-gomos me-1"></i> Descanso sugerido: <?= htmlspecialchars($ex['descanso_segundos']) ?>s
+                                                <i class="fa-solid fa-clock text-muted-gomos me-1"></i> Descanso sugerido: <?= e($ex['descanso_segundos']) ?>s
                                                 <?php if (!empty($ex['observacoes'])): ?>
-                                                    • <span class="text-white-50"><?= htmlspecialchars($ex['observacoes']) ?></span>
+                                                    • <span class="text-white-50"><?= e($ex['observacoes']) ?></span>
                                                 <?php endif; ?>
                                             </span>
                                         </div>
@@ -175,18 +175,18 @@ require_once __DIR__ . '/../partials/header.php';
                                                 for ($s = 1; $s <= $seriesCount; $s++): 
                                                 ?>
                                                     <tr class="serie-row" style="border-bottom: 1px solid rgba(255,255,255,0.04);">
-                                                        <td class="fw-bold text-orange" style="font-family: 'Bebas Neue'; font-size: 1.1rem;"><?= $s ?></td>
+                                                        <td class="fw-bold text-orange" style="font-family: 'Bebas Neue'; font-size: 1.1rem;"><?= e($s) ?></td>
                                                         <td class="text-secondary small">
-                                                            <?= htmlspecialchars($ex['peso_kg']) ?> kg x <?= htmlspecialchars($ex['repeticoes']) ?>
+                                                            <?= e($ex['peso_kg']) ?> kg x <?= e($ex['repeticoes']) ?>
                                                         </td>
                                                         <td>
                                                             <div class="d-flex align-items-center justify-content-center gap-1">
-                                                                <input type="number" class="form-control input-tracker-num weight-input" value="<?= htmlspecialchars($ex['peso_kg']) ?>" min="0" step="0.5">
+                                                                <input type="number" class="form-control input-tracker-num weight-input" value="<?= e($ex['peso_kg']) ?>" min="0" step="0.5">
                                                             </div>
                                                         </td>
                                                         <td>
                                                             <div class="d-flex align-items-center justify-content-center gap-1">
-                                                                <input type="number" class="form-control input-tracker-num reps-input" value="<?= htmlspecialchars($ex['repeticoes']) ?>" min="0">
+                                                                <input type="number" class="form-control input-tracker-num reps-input" value="<?= e($ex['repeticoes']) ?>" min="0">
                                                             </div>
                                                         </td>
                                                         <td>
@@ -273,14 +273,14 @@ require_once __DIR__ . '/../partials/header.php';
 
                 <!-- Tweet Composer layout -->
                 <div class="d-flex gap-3">
-                    <img src="<?= $root ?>/assets/img/<?= $_SESSION['foto_perfil'] ?? 'default_avatar.png' ?>" alt="Avatar" class="rounded-circle" style="width: 48px; height: 48px; object-fit: cover; border: 1.5px solid var(--accent-primary);">
+                    <img src="<?= $root ?>/assets/img/<?= e($_SESSION['foto_perfil'] ?? 'default_avatar.png') ?>" alt="Avatar" class="rounded-circle" style="width: 48px; height: 48px; object-fit: cover; border: 1.5px solid var(--accent-primary);">
                     <div class="flex-grow-1">
                         <div class="fw-bold text-white small mb-1">
-                            <?= htmlspecialchars($_SESSION['nome'] ?? 'Atleta') ?> 
-                            <span class="text-secondary fw-normal">@<?= htmlspecialchars($_SESSION['username'] ?? 'atleta') ?></span>
+                            <?= e($_SESSION['nome'] ?? 'Atleta') ?> 
+                            <span class="text-secondary fw-normal">@<?= e($_SESSION['username'] ?? 'atleta') ?></span>
                         </div>
                         <span class="badge bg-secondary text-dark fw-bold mb-2 font-monospace" style="font-size: 0.7rem; background-color: var(--accent-secondary) !important;">
-                            REALIZOU: <?= htmlspecialchars($treino['titulo']) ?>
+                            REALIZOU: <?= e($treino['titulo']) ?>
                         </span>
                         
                         <!-- Textarea do Tweet -->
@@ -539,6 +539,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
             // Enviar os dados via POST
             const formData = new FormData();
+            formData.append('csrf_token', window.GOMOS_CSRF || '');
             formData.append('duracao_minutos', minutosTotal);
             formData.append('observacao', observacaoText);
             formData.append('exercicios', JSON.stringify(exerciciosConcluidos));

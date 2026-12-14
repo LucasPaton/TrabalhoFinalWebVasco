@@ -38,6 +38,7 @@ require_once __DIR__ . '/../partials/navbar.php';
 
                     <!-- Formulário Único -->
                     <form action="<?= $rootUrl ?>/cadastro" method="POST" enctype="multipart/form-data" id="form-cadastro">
+                        <?= csrf_field() ?>
                         
                         <!-- ETAPA 1: CONTA -->
                         <div class="step-pane" id="step-1">
@@ -162,7 +163,7 @@ require_once __DIR__ . '/../partials/navbar.php';
                                 <select name="academia_id" id="academia_id" class="form-select form-select-gomos">
                                     <option value="">Busque ou selecione uma unidade...</option>
                                     <?php foreach ($academias as $academia): ?>
-                                        <option value="<?= $academia['id'] ?>"><?= $academia['nome'] ?> - <?= $academia['cidade'] ?>/<?= $academia['estado'] ?></option>
+                                        <option value="<?= e($academia['id']) ?>"><?= e($academia['nome']) ?> - <?= e($academia['cidade']) ?>/<?= e($academia['estado']) ?></option>
                                     <?php endforeach; ?>
                                 </select>
                                 <div class="form-text text-secondary mt-1">Você poderá alterar ou vincular uma unidade depois na busca.</div>
