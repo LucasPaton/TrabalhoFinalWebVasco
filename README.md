@@ -256,10 +256,10 @@ O que o projeto faz:
 - Senhas com `password_hash` (bcrypt) e verificação com `password_verify`, tanto para usuários quanto para administradores.
 - Todas as consultas com valores externos passam por prepared statements; as poucas chamadas a `query()` usam SQL fixo, sem variável.
 - Entrada de formulários tratada por `Validator::sanitize` (`strip_tags` + `htmlspecialchars`), com validação de e-mail por `filter_var` e senha mínima de 6 caracteres. O JSON de exercícios enviado pelo tracker ao finalizar o treino passa pela mesma sanitização.
-- Saída escapada nas views com o helper `e()` (`app/helpers/functions.php`, `htmlspecialchars` com `ENT_QUOTES` e sem recodificar entidades que já vieram sanitizadas da entrada). O título no gráfico de comparação vai para o JavaScript via `json_encode` com `JSON_HEX_*`.
+- Saída escapada nas views só com o helper `e()` (`app/helpers/functions.php`, `htmlspecialchars` com `ENT_QUOTES` e sem recodificar entidades). Como o texto é gravado já com entidades por `Validator::sanitize`, cada dado chega à página escapado uma vez, inclusive os gravados antes desta mudança, sem `&amp;` aparecendo. O título no gráfico de comparação é decodificado e vai para o JavaScript via `json_encode` com `JSON_HEX_*`.
 - Token CSRF por sessão: todo formulário POST leva `csrf_field()` e as chamadas AJAX mandam o token (campo `csrf_token` ou cabeçalho `X-CSRF-Token`). O front controller rejeita com 403 qualquer POST sem token válido, num ponto só, antes do roteamento.
 - Sessão: `session_regenerate_id(true)` no login (usuário, admin e cadastro com login automático); cookie de sessão `HttpOnly`, `SameSite=Lax` e `Secure` quando a requisição é HTTPS.
-- Fichas privadas (`publico = 0`) só abrem para o dono: `TreinoModel::buscarPorId` filtra por `publico = 1 OR usuario_id = logado` quando recebe o usuário, e visualizar, iniciar, finalizar, comparar e copiar passam o usuário logado.
+- Fichas privadas (`publico = 0`) só abrem para o dono: `TreinoModel::buscarPorId` filtra por `publico = 1 OR usuario_id = logado` quando recebe o usuário, e visualizar, iniciar, finalizar, comparar, copiar, curtir e comentar passam o usuário logado.
 - `display_errors` desligado por padrão (ligue com `GOMOS_DEBUG=1` no ambiente de desenvolvimento); falha de conexão com o banco vai para o log e o visitante vê só uma mensagem genérica.
 - Upload da foto do treino restrito por extensão (jpg, jpeg, png, gif) e tamanho (5 MB), salvo com nome derivado de `md5`.
 - `Options -Indexes` no `.htaccess` e `UNIQUE KEY` no banco para as regras de unicidade.
@@ -331,18 +331,18 @@ O login de administrador é feito apenas pelo e-mail.
 `tests/checagem.php` é uma checagem simples, sem banco e sem framework:
 
 ```bash
-php tests/checagem.php                          # helper e(), token CSRF e todo form POST com token
+php tests/checagem.php                          # e() e escape único, token CSRF, forms POST com token, visibilidade de fichas (SQLite em memória)
 php -S 127.0.0.1:8080 -t gomos/public &         # opcional: servidor local
 php tests/checagem.php http://127.0.0.1:8080    # + token no /login, cookie HttpOnly/SameSite e POST sem token = 403
 ```
 
-Os models (pontuação, visibilidade de fichas) dependem de MySQL e não têm teste automatizado; a verificação deles é manual.
+A regra de visibilidade de `buscarPorId` é testada com SQLite em memória no lugar do MySQL. O restante dos models (pontuação, check-in) depende de MySQL e não tem teste automatizado.
 
 ## Estrutura do projeto
 
 ```
 index.php                      Redireciona a raiz para gomos/public/
-tests/checagem.php             Checagem de segurança sem banco (escape, CSRF, cookie)
+tests/checagem.php             Checagem de segurança sem MySQL (escape, CSRF, cookie, fichas privadas)
 gomos/
 ├── .htaccess                  Encaminha tudo para public/
 ├── database/gomos.sql         Schema (13 tabelas) e dados de exemplo
@@ -368,15 +368,13 @@ gomos/
 
 ## Limitações conhecidas
 
-- **Sanitização na entrada:** `Validator::sanitize` grava texto já com entidades HTML. As views usam `e()` sem recodificar, mas algumas chamadas antigas a `htmlspecialchars` ainda podem mostrar `&amp;` em textos com `&`, e o gráfico de comparação mostra o título com as entidades.
-- **Curtir e comentar por ID:** as rotas de curtida e comentário não conferem se o treino é público; dá para curtir ou comentar uma ficha privada de outro usuário sabendo o ID (sem ver o conteúdo dela).
+- **Texto gravado com entidades HTML:** `Validator::sanitize` aplica `htmlspecialchars` na entrada, então o banco guarda `&amp;` em vez de `&`. Na página isso é invisível (o `e()` não recodifica), mas quem ler o banco direto ou exportar dados vê as entidades.
 - **Check-in na academia 1 por padrão:** ao finalizar um treino, quem não tem academia vinculada recebe check-in na academia de ID 1.
 - **`ranking_historico` sem uso:** a tabela existe e tem seed, mas nenhum código grava snapshots mensais.
-- **Sem testes dos models** e sem CI; só a checagem de `tests/checagem.php`, que não usa banco.
+- **Testes limitados** e sem CI: `tests/checagem.php` cobre escape, CSRF e visibilidade de fichas, mas não a pontuação nem o check-in.
 
 ## Próximos passos
 
-- Conferir visibilidade também em curtir e comentar.
 - Mover credenciais do banco para variáveis de ambiente.
 - Testes automatizados dos models de pontuação.
 
