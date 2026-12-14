@@ -37,8 +37,8 @@ require_once __DIR__ . '/../partials/header.php';
                                                 <?= $t['publico'] ? '• <span class="text-lime">Público</span>' : '• <span class="text-muted">Privado</span>' ?>
                                             </span>
                                         </div>
-                                        <span class="badge badge-dificuldade badge-<?= $t['nivel_dificuldade'] ?>">
-                                            <?= strtoupper($t['nivel_dificuldade']) ?>
+                                        <span class="badge badge-dificuldade badge-<?= e($t['nivel_dificuldade']) ?>">
+                                            <?= e(strtoupper($t['nivel_dificuldade'])) ?>
                                         </span>
                                     </div>
 
@@ -52,7 +52,7 @@ require_once __DIR__ . '/../partials/header.php';
                                     <!-- Exercícios Cadastrados -->
                                     <div class="mb-3">
                                         <h6 class="text-white border-bottom border-secondary pb-1 mb-2 small fw-bold uppercase">
-                                            <i class="fa-solid fa-list-check me-2 text-lime"></i> EXERCÍCIOS CADASTRADOS (<?= $t['total_exercicios'] ?>)
+                                            <i class="fa-solid fa-list-check me-2 text-lime"></i> EXERCÍCIOS CADASTRADOS (<?= e($t['total_exercicios']) ?>)
                                         </h6>
                                         <?php if (!empty($t['exercicios'])): ?>
                                             <ul class="list-group list-group-flush bg-transparent">
@@ -76,10 +76,10 @@ require_once __DIR__ . '/../partials/header.php';
                                 <div class="border-top border-secondary pt-3 mt-3">
                                     <div class="row g-2">
                                         <div class="col-sm-6">
-                                            <a href="<?= $rootUrl ?>/treino/iniciar/<?= $t['id'] ?>" class="btn btn-primary-gomos w-100 py-2 fw-bold"><i class="fa-solid fa-play text-dark me-2"></i> INICIAR TREINO</a>
+                                            <a href="<?= $rootUrl ?>/treino/iniciar/<?= e($t['id']) ?>" class="btn btn-primary-gomos w-100 py-2 fw-bold"><i class="fa-solid fa-play text-dark me-2"></i> INICIAR TREINO</a>
                                         </div>
                                         <div class="col-sm-6">
-                                            <a href="<?= $rootUrl ?>/treino/<?= $t['id'] ?>" class="btn btn-outline-gomos border-secondary text-secondary w-100 py-2"><i class="fa-solid fa-magnifying-glass me-2"></i> VER DETALHES</a>
+                                            <a href="<?= $rootUrl ?>/treino/<?= e($t['id']) ?>" class="btn btn-outline-gomos border-secondary text-secondary w-100 py-2"><i class="fa-solid fa-magnifying-glass me-2"></i> VER DETALHES</a>
                                         </div>
                                     </div>
                                 </div>

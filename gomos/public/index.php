@@ -1,7 +1,8 @@
 <?php
-// Ativar exibição de erros durante o desenvolvimento
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
+// Erros só aparecem na tela com GOMOS_DEBUG=1 (desenvolvimento); em produção vão para o log
+$debug = getenv('GOMOS_DEBUG') === '1';
+ini_set('display_errors', $debug ? '1' : '0');
+ini_set('display_startup_errors', $debug ? '1' : '0');
 error_reporting(E_ALL);
 
 use App\Helpers\Session;
@@ -30,8 +31,16 @@ spl_autoload_register(function ($class) {
     }
 });
 
+require_once __DIR__ . '/../app/helpers/functions.php';
+
 // 2. Iniciar a sessão
 Session::start();
+
+// Todo POST precisa do token CSRF da sessão (campo csrf_token ou cabeçalho X-CSRF-Token)
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !csrf_valido()) {
+    http_response_code(403);
+    exit('Requisição inválida (token CSRF ausente ou expirado). Recarregue a página e tente novamente.');
+}
 
 // 3. Sistema de Roteamento
 $request_uri = $_SERVER['REQUEST_URI'];

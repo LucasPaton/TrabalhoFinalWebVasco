@@ -30,13 +30,13 @@ $uri = $_SERVER['REQUEST_URI'];
 
     <!-- User Profile Header in Sidebar -->
     <div class="sidebar-user-info">
-        <img src="<?= $root ?>/assets/img/<?= $foto ?>" alt="Avatar" class="sidebar-avatar">
+        <img src="<?= $root ?>/assets/img/<?= e($foto) ?>" alt="Avatar" class="sidebar-avatar">
         <div>
-            <h6 class="m-0 text-white fw-bold text-truncate" style="max-width: 160px;"><?= $nome ?></h6>
-            <span class="text-muted-gomos small">@<?= $username ?></span>
+            <h6 class="m-0 text-white fw-bold text-truncate" style="max-width: 160px;"><?= e($nome) ?></h6>
+            <span class="text-muted-gomos small">@<?= e($username) ?></span>
             <div class="mt-1">
                 <span class="badge badge-dificuldade badge-iniciante" style="font-size: 0.65rem; padding: 2px 6px;">
-                    <?= strtoupper($fitness) ?>
+                    <?= e(strtoupper($fitness)) ?>
                 </span>
             </div>
         </div>

@@ -8,7 +8,7 @@
     <meta name="description" content="GOMOS - A rede social definitiva para praticantes de academia. Monte treinos, compare com amigos, registre check-ins e suba no ranking!">
     <meta name="author" content="Lucas Paton">
     
-    <title><?= isset($pageTitle) ? $pageTitle . " | GOMOS" : "GOMOS - Treina. Posta. Supera." ?></title>
+    <title><?= e(isset($pageTitle) ? $pageTitle . " | GOMOS" : "GOMOS - Treina. Posta. Supera.") ?></title>
 
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -35,6 +35,7 @@
     <!-- Definir raiz do projeto dinamicamente para scripts JS -->
     <script>
         window.GOMOS_ROOT = '<?= rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/public') ?>';
+        window.GOMOS_CSRF = '<?= csrf_token() ?>';
     </script>
 </head>
 <body>
@@ -45,13 +46,13 @@
         $flashes = \App\Helpers\Session::getAllFlashes();
         foreach ($flashes as $type => $message): 
         ?>
-            <div class="toast toast-gomos border-left-<?= $type ?>" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast toast-gomos border-left-<?= e($type) ?>" role="alert" aria-live="assertive" aria-atomic="true">
                 <div class="toast-header bg-dark text-white border-bottom-0">
                     <strong class="me-auto text-orange"><i class="fa-solid fa-dumbbell"></i> GOMOS</strong>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close"></button>
                 </div>
                 <div class="toast-body">
-                    <?= $message ?>
+                    <?= e($message) ?>
                 </div>
             </div>
         <?php endforeach; ?>

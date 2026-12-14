@@ -145,7 +145,7 @@ require_once __DIR__ . '/../partials/header.php';
                                     <div class="d-flex justify-content-between align-items-start border-bottom border-secondary pb-2 mb-3">
                                         <div>
                                             <h5 class="text-white fw-bold mb-0">
-                                                <span class="text-orange me-2"><?= $eIdx + 1 ?>.</span> 
+                                                <span class="text-orange me-2"><?= e($eIdx + 1) ?>.</span> 
                                                 <?= htmlspecialchars($ex['nome_exercicio']) ?>
                                             </h5>
                                             <span class="text-secondary small">
@@ -175,7 +175,7 @@ require_once __DIR__ . '/../partials/header.php';
                                                 for ($s = 1; $s <= $seriesCount; $s++): 
                                                 ?>
                                                     <tr class="serie-row" style="border-bottom: 1px solid rgba(255,255,255,0.04);">
-                                                        <td class="fw-bold text-orange" style="font-family: 'Bebas Neue'; font-size: 1.1rem;"><?= $s ?></td>
+                                                        <td class="fw-bold text-orange" style="font-family: 'Bebas Neue'; font-size: 1.1rem;"><?= e($s) ?></td>
                                                         <td class="text-secondary small">
                                                             <?= htmlspecialchars($ex['peso_kg']) ?> kg x <?= htmlspecialchars($ex['repeticoes']) ?>
                                                         </td>
@@ -273,7 +273,7 @@ require_once __DIR__ . '/../partials/header.php';
 
                 <!-- Tweet Composer layout -->
                 <div class="d-flex gap-3">
-                    <img src="<?= $root ?>/assets/img/<?= $_SESSION['foto_perfil'] ?? 'default_avatar.png' ?>" alt="Avatar" class="rounded-circle" style="width: 48px; height: 48px; object-fit: cover; border: 1.5px solid var(--accent-primary);">
+                    <img src="<?= $root ?>/assets/img/<?= e($_SESSION['foto_perfil'] ?? 'default_avatar.png') ?>" alt="Avatar" class="rounded-circle" style="width: 48px; height: 48px; object-fit: cover; border: 1.5px solid var(--accent-primary);">
                     <div class="flex-grow-1">
                         <div class="fw-bold text-white small mb-1">
                             <?= htmlspecialchars($_SESSION['nome'] ?? 'Atleta') ?> 
@@ -539,6 +539,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
             // Enviar os dados via POST
             const formData = new FormData();
+            formData.append('csrf_token', window.GOMOS_CSRF || '');
             formData.append('duracao_minutos', minutosTotal);
             formData.append('observacao', observacaoText);
             formData.append('exercicios', JSON.stringify(exerciciosConcluidos));

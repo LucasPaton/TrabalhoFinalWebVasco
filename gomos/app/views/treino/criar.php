@@ -23,6 +23,7 @@ require_once __DIR__ . '/../partials/header.php';
             </div>
 
             <form action="<?= $rootUrl ?>/treino/criar" method="POST" id="form-criar-treino">
+                <?= csrf_field() ?>
                 <div class="row">
                     <!-- Configurações do Treino (Coluna da Esquerda) -->
                     <div class="col-lg-4">

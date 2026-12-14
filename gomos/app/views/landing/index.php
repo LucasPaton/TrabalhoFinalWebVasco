@@ -130,15 +130,15 @@ require_once __DIR__ . '/../partials/navbar.php';
                                 </td>
                                 <td>
                                     <div class="d-flex align-items-center">
-                                        <img src="<?= $root ?>/assets/img/<?= $atleta['foto_perfil'] ?>" alt="Avatar" class="rounded-circle me-3" style="width: 40px; height: 40px; object-fit: cover; border: 1.5px solid var(--accent-primary);">
+                                        <img src="<?= $root ?>/assets/img/<?= e($atleta['foto_perfil']) ?>" alt="Avatar" class="rounded-circle me-3" style="width: 40px; height: 40px; object-fit: cover; border: 1.5px solid var(--accent-primary);">
                                         <div>
-                                            <span class="fw-bold d-block"><?= $atleta['nome'] ?></span>
-                                            <span class="text-muted small">@<?= $atleta['username'] ?></span>
+                                            <span class="fw-bold d-block"><?= e($atleta['nome']) ?></span>
+                                            <span class="text-muted small">@<?= e($atleta['username']) ?></span>
                                         </div>
                                     </div>
                                 </td>
-                                <td><?= $atleta['cidade'] ?> - <?= $atleta['estado'] ?></td>
-                                <td class="text-end fw-bold text-lime" style="font-family: 'Bebas Neue'; font-size: 1.25rem;"><?= $atleta['pontos_ranking'] ?> PTS</td>
+                                <td><?= e($atleta['cidade']) ?> - <?= e($atleta['estado']) ?></td>
+                                <td class="text-end fw-bold text-lime" style="font-family: 'Bebas Neue'; font-size: 1.25rem;"><?= e($atleta['pontos_ranking']) ?> PTS</td>
                             </tr>
                         <?php 
                             $pos++;

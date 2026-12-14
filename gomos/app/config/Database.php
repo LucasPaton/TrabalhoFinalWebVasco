@@ -63,7 +63,10 @@ class Database {
         }
 
         if (!$connected) {
-            die("Erro de Conexão: " . $lastException->getMessage());
+            // Detalhe do PDO vai para o log; o visitante vê só uma mensagem genérica
+            error_log("GOMOS: falha ao conectar no banco: " . $lastException->getMessage());
+            http_response_code(500);
+            die("Erro de conexão com o banco de dados.");
         }
     }
 

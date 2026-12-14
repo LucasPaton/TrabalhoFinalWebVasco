@@ -25,11 +25,12 @@ require_once __DIR__ . '/../partials/header.php';
                 <div class="col-lg-8">
                     <div class="card-gomos p-4">
                         <form action="<?= $rootUrl ?>/perfil/editar" method="POST" enctype="multipart/form-data">
+                            <?= csrf_field() ?>
                             
                             <!-- Foto de Perfil Atual e Upload -->
                             <div class="row align-items-center mb-4 pb-3 border-bottom border-secondary" style="border-style: dashed !important;">
                                 <div class="col-auto text-center">
-                                    <img src="<?= $root ?>/assets/img/<?= $usuario['foto_perfil'] ?>" alt="Avatar Atual" class="rounded-circle border border-2 border-orange mb-2" style="width: 90px; height: 90px; object-fit: cover;">
+                                    <img src="<?= $root ?>/assets/img/<?= e($usuario['foto_perfil']) ?>" alt="Avatar Atual" class="rounded-circle border border-2 border-orange mb-2" style="width: 90px; height: 90px; object-fit: cover;">
                                 </div>
                                 <div class="col">
                                     <label for="foto_perfil" class="form-label text-white fw-bold">Alterar Foto de Perfil</label>
@@ -41,13 +42,13 @@ require_once __DIR__ . '/../partials/header.php';
                             <!-- Nome Completo -->
                             <div class="mb-3">
                                 <label for="nome" class="form-label text-muted-gomos">Nome Completo *</label>
-                                <input type="text" name="nome" id="nome" class="form-control form-control-gomos" value="<?= $usuario['nome'] ?>" required>
+                                <input type="text" name="nome" id="nome" class="form-control form-control-gomos" value="<?= e($usuario['nome']) ?>" required>
                             </div>
 
                             <!-- Bio -->
                             <div class="mb-3">
                                 <label for="bio" class="form-label text-muted-gomos">Bio (Aparece no seu perfil)</label>
-                                <textarea name="bio" id="bio" class="form-control form-control-gomos" rows="3" placeholder="Foco na hipertrofia e na constância!"><?= $usuario['bio'] ?></textarea>
+                                <textarea name="bio" id="bio" class="form-control form-control-gomos" rows="3" placeholder="Foco na hipertrofia e na constância!"><?= e($usuario['bio']) ?></textarea>
                             </div>
 
                             <!-- Nível Fitness -->
@@ -64,11 +65,11 @@ require_once __DIR__ . '/../partials/header.php';
                             <div class="row mb-3">
                                 <div class="col-6">
                                     <label for="peso" class="form-label text-muted-gomos">Peso Atual (kg)</label>
-                                    <input type="number" name="peso" id="peso" class="form-control form-control-gomos" value="<?= $usuario['peso'] ?>" step="0.1">
+                                    <input type="number" name="peso" id="peso" class="form-control form-control-gomos" value="<?= e($usuario['peso']) ?>" step="0.1">
                                 </div>
                                 <div class="col-6">
                                     <label for="altura" class="form-label text-muted-gomos">Altura (cm)</label>
-                                    <input type="number" name="altura" id="altura" class="form-control form-control-gomos" value="<?= $usuario['altura'] ?>" min="100" max="250">
+                                    <input type="number" name="altura" id="altura" class="form-control form-control-gomos" value="<?= e($usuario['altura']) ?>" min="100" max="250">
                                 </div>
                             </div>
 
@@ -76,7 +77,7 @@ require_once __DIR__ . '/../partials/header.php';
                             <div class="row mb-3">
                                 <div class="col-md-8">
                                     <label for="cidade" class="form-label text-muted-gomos">Cidade *</label>
-                                    <input type="text" name="cidade" id="cidade" class="form-control form-control-gomos" value="<?= $usuario['cidade'] ?>" required>
+                                    <input type="text" name="cidade" id="cidade" class="form-control form-control-gomos" value="<?= e($usuario['cidade']) ?>" required>
                                 </div>
                                 <div class="col-md-4">
                                     <label for="estado" class="form-label text-muted-gomos">Estado *</label>
@@ -85,7 +86,7 @@ require_once __DIR__ . '/../partials/header.php';
                                         $estados = ['AC','AL','AM','AP','BA','CE','DF','ES','GO','MA','MG','MS','MT','PA','PB','PE','PI','PR','RJ','RN','RO','RR','RS','SC','SE','SP','TO'];
                                         foreach ($estados as $uf):
                                         ?>
-                                            <option value="<?= $uf ?>" <?= $usuario['estado'] == $uf ? 'selected' : '' ?>><?= $uf ?></option>
+                                            <option value="<?= e($uf) ?>" <?= $usuario['estado'] == $uf ? 'selected' : '' ?>><?= e($uf) ?></option>
                                         <?php endforeach; ?>
                                     </select>
                                 </div>
@@ -97,7 +98,7 @@ require_once __DIR__ . '/../partials/header.php';
                                 <select name="academia_id" id="academia_id" class="form-select form-select-gomos">
                                     <option value="">Nenhuma academia (Treino por conta)</option>
                                     <?php foreach ($academias as $academia): ?>
-                                        <option value="<?= $academia['id'] ?>" <?= $usuario['academia_id'] == $academia['id'] ? 'selected' : '' ?>><?= $academia['nome'] ?> - <?= $academia['cidade'] ?>/<?= $academia['estado'] ?></option>
+                                        <option value="<?= e($academia['id']) ?>" <?= $usuario['academia_id'] == $academia['id'] ? 'selected' : '' ?>><?= e($academia['nome']) ?> - <?= e($academia['cidade']) ?>/<?= e($academia['estado']) ?></option>
                                     <?php endforeach; ?>
                                 </select>
                             </div>

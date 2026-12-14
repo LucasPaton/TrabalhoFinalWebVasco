@@ -52,37 +52,37 @@ require_once __DIR__ . '/../partials/header.php';
                                     <!-- Cabeçalho do Post -->
                                     <div class="feed-post-header d-flex justify-content-between align-items-center">
                                         <div class="d-flex align-items-center">
-                                            <a href="<?= $rootUrl ?>/perfil/<?= $t['username'] ?>" class="text-decoration-none">
-                                                <img src="<?= $root ?>/assets/img/<?= $t['foto_perfil'] ?: 'default_avatar.png' ?>" alt="Avatar" class="feed-post-avatar">
+                                            <a href="<?= $rootUrl ?>/perfil/<?= e($t['username']) ?>" class="text-decoration-none">
+                                                <img src="<?= $root ?>/assets/img/<?= e($t['foto_perfil'] ?: 'default_avatar.png') ?>" alt="Avatar" class="feed-post-avatar">
                                             </a>
                                             <div class="feed-post-meta">
-                                                <h6 class="m-0"><a href="<?= $rootUrl ?>/perfil/<?= $t['username'] ?>" class="text-white text-decoration-none fw-bold"><?= $t['nome_usuario'] ?></a></h6>
-                                                <span>@<?= $t['username'] ?> • <?= date('d/m/Y H:i', strtotime($t['criado_em'])) ?></span>
+                                                <h6 class="m-0"><a href="<?= $rootUrl ?>/perfil/<?= e($t['username']) ?>" class="text-white text-decoration-none fw-bold"><?= e($t['nome_usuario']) ?></a></h6>
+                                                <span>@<?= e($t['username']) ?> • <?= date('d/m/Y H:i', strtotime($t['criado_em'])) ?></span>
                                             </div>
                                         </div>
                                         <div>
-                                            <span class="badge badge-dificuldade badge-<?= $t['nivel_dificuldade'] ?>">
-                                                <?= strtoupper($t['nivel_dificuldade']) ?>
+                                            <span class="badge badge-dificuldade badge-<?= e($t['nivel_dificuldade']) ?>">
+                                                <?= e(strtoupper($t['nivel_dificuldade'])) ?>
                                             </span>
                                         </div>
                                     </div>
 
                                     <!-- Corpo do Post -->
                                     <div class="feed-post-body">
-                                        <h4 class="text-orange mb-2"><?= $t['titulo'] ?></h4>
-                                        <p class="text-white-50 mb-3"><?= $t['descricao'] ?></p>
+                                        <h4 class="text-orange mb-2"><?= e($t['titulo']) ?></h4>
+                                        <p class="text-white-50 mb-3"><?= e($t['descricao']) ?></p>
 
                                         <?php if (!empty($t['foto'])): ?>
                                             <div class="mb-3 text-center">
-                                                <img src="<?= $root ?>/assets/img/<?= $t['foto'] ?>" alt="Foto do Treino" class="img-fluid rounded" style="max-height: 350px; object-fit: cover; border: 1px solid rgba(255,255,255,0.1);">
+                                                <img src="<?= $root ?>/assets/img/<?= e($t['foto']) ?>" alt="Foto do Treino" class="img-fluid rounded" style="max-height: 350px; object-fit: cover; border: 1px solid rgba(255,255,255,0.1);">
                                             </div>
                                         <?php endif; ?>
 
                                         <!-- Tags do Treino -->
                                         <div class="d-flex gap-2 mb-3">
-                                            <span class="badge bg-dark border border-secondary text-secondary py-2 px-3"><i class="fa-solid fa-dumbbell me-1 text-orange"></i> Divisão: <?= $t['tipo_treino'] ?></span>
-                                            <span class="badge bg-dark border border-secondary text-secondary py-2 px-3"><i class="fa-solid fa-child me-1 text-lime"></i> Grupo: <?= $t['grupo_muscular'] ?></span>
-                                            <span class="badge bg-dark border border-secondary text-secondary py-2 px-3"><i class="fa-solid fa-clock me-1"></i> <?= $t['duracao_minutos'] ?> min</span>
+                                            <span class="badge bg-dark border border-secondary text-secondary py-2 px-3"><i class="fa-solid fa-dumbbell me-1 text-orange"></i> Divisão: <?= e($t['tipo_treino']) ?></span>
+                                            <span class="badge bg-dark border border-secondary text-secondary py-2 px-3"><i class="fa-solid fa-child me-1 text-lime"></i> Grupo: <?= e($t['grupo_muscular']) ?></span>
+                                            <span class="badge bg-dark border border-secondary text-secondary py-2 px-3"><i class="fa-solid fa-clock me-1"></i> <?= e($t['duracao_minutos']) ?> min</span>
                                         </div>
 
                                         <!-- Preview dos Exercícios (Top 3) -->
@@ -101,10 +101,10 @@ require_once __DIR__ . '/../partials/header.php';
                                                     <tbody>
                                                         <?php foreach ($t['exercicios_preview'] as $ex): ?>
                                                             <tr style="font-size: 0.85rem;">
-                                                                <td class="fw-bold"><?= $ex['nome_exercicio'] ?></td>
-                                                                <td class="text-center"><?= $ex['series'] ?></td>
-                                                                <td class="text-center"><?= $ex['repeticoes'] ?></td>
-                                                                <td class="text-end text-lime fw-semibold"><?= $ex['peso_kg'] ?> kg</td>
+                                                                <td class="fw-bold"><?= e($ex['nome_exercicio']) ?></td>
+                                                                <td class="text-center"><?= e($ex['series']) ?></td>
+                                                                <td class="text-center"><?= e($ex['repeticoes']) ?></td>
+                                                                <td class="text-end text-lime fw-semibold"><?= e($ex['peso_kg']) ?> kg</td>
                                                             </tr>
                                                         <?php endforeach; ?>
                                                     </tbody>
@@ -112,7 +112,7 @@ require_once __DIR__ . '/../partials/header.php';
                                             </div>
                                             <?php if ($t['total_exercicios'] > 3): ?>
                                                 <div class="text-center mt-3 border-top border-secondary pt-2">
-                                                    <a href="<?= $rootUrl ?>/treino/<?= $t['id'] ?>" class="text-lime text-decoration-none small fw-semibold">Ver mais <?= $t['total_exercicios'] - 3 ?> exercícios...</a>
+                                                    <a href="<?= $rootUrl ?>/treino/<?= e($t['id']) ?>" class="text-lime text-decoration-none small fw-semibold">Ver mais <?= e($t['total_exercicios'] - 3) ?> exercícios...</a>
                                                 </div>
                                             <?php endif; ?>
                                         </div>
@@ -120,23 +120,24 @@ require_once __DIR__ . '/../partials/header.php';
 
                                     <!-- Ações do Post -->
                                     <div class="feed-post-actions">
-                                        <button class="feed-post-action-btn btn-curtir-ajax <?= $t['curtiu'] ? 'active text-orange' : '' ?>" data-id="<?= $t['id'] ?>">
-                                            <i class="<?= $t['curtiu'] ? 'fa-solid' : 'fa-regular' ?> fa-heart me-1"></i> <span class="curtidas-count"><?= $t['total_curtidas'] ?></span>
+                                        <button class="feed-post-action-btn btn-curtir-ajax <?= $t['curtiu'] ? 'active text-orange' : '' ?>" data-id="<?= e($t['id']) ?>">
+                                            <i class="<?= $t['curtiu'] ? 'fa-solid' : 'fa-regular' ?> fa-heart me-1"></i> <span class="curtidas-count"><?= e($t['total_curtidas']) ?></span>
                                         </button>
                                         
-                                        <a href="<?= $rootUrl ?>/treino/<?= $t['id'] ?>#comentarios" class="feed-post-action-btn text-decoration-none">
-                                            <i class="fa-regular fa-comment me-1"></i> <span><?= $t['total_comentarios'] ?></span>
+                                        <a href="<?= $rootUrl ?>/treino/<?= e($t['id']) ?>#comentarios" class="feed-post-action-btn text-decoration-none">
+                                            <i class="fa-regular fa-comment me-1"></i> <span><?= e($t['total_comentarios']) ?></span>
                                         </a>
 
                                         <?php if ($t['usuario_id'] != \App\Helpers\Session::get('usuario_id')): ?>
-                                            <form action="<?= $rootUrl ?>/treino/copiar/<?= $t['id'] ?>" method="POST" class="m-0 d-inline">
+                                            <form action="<?= $rootUrl ?>/treino/copiar/<?= e($t['id']) ?>" method="POST" class="m-0 d-inline">
+                                                <?= csrf_field() ?>
                                                 <button type="submit" class="feed-post-action-btn text-lime border-0 bg-transparent">
                                                     <i class="fa-solid fa-copy me-1"></i> Copiar Ficha
                                                 </button>
                                             </form>
                                         <?php endif; ?>
 
-                                        <button class="feed-post-action-btn" onclick="navigator.clipboard.writeText('<?= $_SERVER['HTTP_HOST'] . $rootUrl ?>/treino/<?= $t['id'] ?>'); alert('Link do treino copiado para a área de transferência!');">
+                                        <button class="feed-post-action-btn" onclick="navigator.clipboard.writeText(location.host + '<?= $rootUrl ?>/treino/<?= e($t['id']) ?>'); alert('Link do treino copiado para a área de transferência!');">
                                             <i class="fa-regular fa-share-from-square"></i> Compartilhar
                                         </button>
                                     </div>
