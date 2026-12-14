@@ -255,7 +255,7 @@ O que o projeto faz:
 - Senhas com `password_hash` (bcrypt) e verificação com `password_verify`, tanto para usuários quanto para administradores.
 - Todas as consultas com valores externos passam por prepared statements; as poucas chamadas a `query()` usam SQL fixo, sem variável.
 - Entrada de formulários tratada por `Validator::sanitize` (`strip_tags` + `htmlspecialchars`), com validação de e-mail por `filter_var` e senha mínima de 6 caracteres.
-- Upload da foto do treino restrito por extensão (jpg, jpeg, png, gif) e tamanho (5 MB), salvo com nome gerado por `md5`.
+- Upload da foto do treino restrito por extensão (jpg, jpeg, png, gif) e tamanho (5 MB), salvo com nome derivado de `md5`.
 - `Options -Indexes` no `.htaccess` e `UNIQUE KEY` no banco para as regras de unicidade.
 
 O que ainda não faz (ver limitações): token CSRF, `session_regenerate_id` no login, controle de visibilidade de fichas privadas e escape em todos os pontos de saída.
