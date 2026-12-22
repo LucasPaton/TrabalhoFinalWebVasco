@@ -154,7 +154,7 @@ require_once __DIR__ . '/../partials/header.php';
                         transition: all 0.2s ease;
                     }
                     .nav-pills .nav-link:hover:not(.active) {
-                        background-color: rgba(255, 107, 0, 0.1);
+                        background-color: rgba(255, 122, 26, 0.1);
                         color: var(--accent-primary) !important;
                     }
                     </style>

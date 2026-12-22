@@ -4,12 +4,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap');
 
 :root {
-    --bg-dark: #0D0D0D;
+    --bg-dark: #121212;
     --bg-card: #1A1A1A;
-    --accent-primary: #FF6B00;
-    --accent-secondary: #A3E635;
+    --accent-primary: #FF7A1A;
+    --accent-secondary: #FACC15;
     --text-primary: #F5F5F5;
-    --text-secondary: #888888;
+    --text-secondary: #A3A3A3;
     --border-color: #2D2D2D;
     --font-titles: 'Bebas Neue', sans-serif;
     --font-body: 'Inter', sans-serif;
@@ -68,7 +68,7 @@ h1, h2, h3, h4, h5, h6, .brand-font {
     font-weight: bold;
     letter-spacing: 1px;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 4px 15px rgba(255, 107, 0, 0.3);
+    box-shadow: 0 4px 15px rgba(255, 122, 26, 0.3);
     position: relative;
     overflow: hidden;
 }
@@ -90,7 +90,7 @@ h1, h2, h3, h4, h5, h6, .brand-font {
 
 .btn-primary-gomos:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(255, 107, 0, 0.5);
+    box-shadow: 0 6px 20px rgba(255, 122, 26, 0.5);
     background: linear-gradient(135deg, #FF7B1A 0%, var(--accent-primary) 100%);
     color: #000;
 }
@@ -149,7 +149,7 @@ h1, h2, h3, h4, h5, h6, .brand-font {
 
 .card-gomos:hover {
     border-color: var(--accent-primary);
-    box-shadow: 0 8px 24px rgba(255, 107, 0, 0.15);
+    box-shadow: 0 8px 24px rgba(255, 122, 26, 0.15);
     transform: translateY(-3px);
 }
 
@@ -186,7 +186,7 @@ body .form-select-gomos:focus {
     background-color: #2D2D2D !important;
     color: #FFFFFF !important;
     border-color: var(--accent-primary) !important;
-    box-shadow: 0 0 0 0.25rem rgba(255, 107, 0, 0.25) !important;
+    box-shadow: 0 0 0 0.25rem rgba(255, 122, 26, 0.25) !important;
 }
 
 /* ---- PLACEHOLDERS — TODOS os seletores cross-browser ---- */
@@ -372,7 +372,7 @@ body .modal-footer {
 
 .search-users-input:focus {
     border-color: var(--accent-primary) !important;
-    box-shadow: 0 0 0 0.2rem rgba(255, 107, 0, 0.2) !important;
+    box-shadow: 0 0 0 0.2rem rgba(255, 122, 26, 0.2) !important;
     background-color: #2D2D2D !important;
 }
 
@@ -434,7 +434,7 @@ body .modal-footer {
 }
 
 .search-result-item:hover {
-    background-color: rgba(255, 107, 0, 0.1);
+    background-color: rgba(255, 122, 26, 0.1);
     color: var(--text-primary);
 }
 

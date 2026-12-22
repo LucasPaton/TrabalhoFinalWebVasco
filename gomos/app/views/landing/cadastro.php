@@ -18,11 +18,11 @@ require_once __DIR__ . '/../partials/navbar.php';
                     <div class="position-relative mb-5 px-4">
                         <!-- Linha de progresso de fundo e de preenchimento ativo -->
                         <div class="progress position-absolute start-50 translate-middle-x" style="height: 4px; width: 88%; background-color: #262626; z-index: 0; pointer-events: none; border-radius: 2px; border: none; top: 22px;">
-                            <div id="cadastro-progress-bar" class="progress-bar" role="progressbar" style="width: 0%; height: 100%; background-color: #FF6B00; transition: width 0.4s ease;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                            <div id="cadastro-progress-bar" class="progress-bar" role="progressbar" style="width: 0%; height: 100%; background-color: #FF7A1A; transition: width 0.4s ease;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
                         </div>
                         <div class="d-flex justify-content-between position-relative" style="z-index: 1;">
                             <div class="text-center step-indicator step-active" id="indicator-1">
-                                <span class="badge rounded-circle text-dark p-3 d-inline-flex align-items-center justify-content-center" style="font-size: 1.1rem; width: 45px; height: 45px; background-color: #FF6B00; border: 3px solid #1A1A1A; transition: all 0.3s ease;">1</span>
+                                <span class="badge rounded-circle text-dark p-3 d-inline-flex align-items-center justify-content-center" style="font-size: 1.1rem; width: 45px; height: 45px; background-color: #FF7A1A; border: 3px solid #1A1A1A; transition: all 0.3s ease;">1</span>
                                 <div class="small text-white mt-2 d-none d-md-block fw-bold" style="transition: all 0.3s ease;">Conta</div>
                             </div>
                             <div class="text-center step-indicator" id="indicator-2">
@@ -359,7 +359,7 @@ document.addEventListener("DOMContentLoaded", function() {
             
             if (index + 1 === activeStep) {
                 // Etapa Ativa
-                badge.style.backgroundColor = "#FF6B00";
+                badge.style.backgroundColor = "#FF7A1A";
                 badge.style.color = "#0D0D0D";
                 badge.classList.remove("text-white");
                 badge.classList.add("text-dark");
@@ -368,13 +368,13 @@ document.addEventListener("DOMContentLoaded", function() {
                 label.style.color = "#FFF";
             } else if (index + 1 < activeStep) {
                 // Etapa Concluída
-                badge.style.backgroundColor = "#FF6B00";
+                badge.style.backgroundColor = "#FF7A1A";
                 badge.style.color = "#0D0D0D";
                 badge.classList.remove("text-white");
                 badge.classList.add("text-dark");
                 
                 label.className = "small mt-2 d-none d-md-block fw-bold";
-                label.style.color = "#FF6B00";
+                label.style.color = "#FF7A1A";
             } else {
                 // Etapa Futura / Pendente
                 badge.style.backgroundColor = "#262626";

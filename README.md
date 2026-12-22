@@ -1,10 +1,16 @@
-# GOMOS
+<p align="center"><img src="docs/banner.svg" width="100%" alt="GOMOS: rede social de treino em PHP com MVC feito à mão"></p>
 
-Rede social de treino em PHP (MVC) e MySQL: monte fichas, registre treinos reais, interaja com amigos e suba no ranking.
+<p align="center">
+  <a href="https://github.com/LucasPaton/TrabalhoFinalWebVasco/actions/workflows/ci.yml"><img src="https://github.com/LucasPaton/TrabalhoFinalWebVasco/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/PHP_8-121212?style=flat-square&logo=php&logoColor=FF7A1A" alt="PHP 8">
+  <img src="https://img.shields.io/badge/MySQL_·_MariaDB-121212?style=flat-square&logo=mysql&logoColor=FF7A1A" alt="MySQL e MariaDB">
+  <img src="https://img.shields.io/badge/Bootstrap_5.3-121212?style=flat-square&logo=bootstrap&logoColor=FF7A1A" alt="Bootstrap 5.3">
+</p>
 
-![PHP](https://img.shields.io/badge/PHP-8.x-777BB4?logo=php&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-MariaDB-4479A1?logo=mysql&logoColor=white)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?logo=bootstrap&logoColor=white)
+**Fichas de treino, tracker com cronômetro, feed com curtidas e ranking: uma rede social de academia em PHP puro.**
+Roteador, autoloader e camada de dados escritos sem framework, sobre MySQL, com CSRF, senhas em hash e fichas privadas por padrão.
+
+**[Funcionalidades](#funcionalidades) · [Arquitetura](#arquitetura) · [Como rodar](#como-rodar)**
 
 ## Sobre
 
@@ -328,6 +334,8 @@ O login de administrador é feito apenas pelo e-mail.
 
 ## Testes
 
+O CI (`.github/workflows/ci.yml`) confere a sintaxe de todos os arquivos PHP e roda `tests/checagem.php` a cada push.
+
 `tests/checagem.php` é uma checagem simples, sem banco e sem framework:
 
 ```bash
@@ -371,7 +379,7 @@ gomos/
 - **Texto gravado com entidades HTML:** `Validator::sanitize` aplica `htmlspecialchars` na entrada, então o banco guarda `&amp;` em vez de `&`. Na página isso é invisível (o `e()` não recodifica), mas quem ler o banco direto ou exportar dados vê as entidades.
 - **Check-in na academia 1 por padrão:** ao finalizar um treino, quem não tem academia vinculada recebe check-in na academia de ID 1.
 - **`ranking_historico` sem uso:** a tabela existe e tem seed, mas nenhum código grava snapshots mensais.
-- **Testes limitados** e sem CI: `tests/checagem.php` cobre escape, CSRF e visibilidade de fichas, mas não a pontuação nem o check-in.
+- **Testes limitados**: `tests/checagem.php` cobre escape, CSRF e visibilidade de fichas, mas não a pontuação nem o check-in.
 
 ## Próximos passos
 

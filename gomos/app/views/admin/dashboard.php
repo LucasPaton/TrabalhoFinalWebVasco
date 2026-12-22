@@ -475,8 +475,8 @@ $tabAtiva = $_GET['tab'] ?? 'dashboard';
                 datasets: [{
                     label: 'Novos Cadastros',
                     data: <?= json_encode($cadastros) ?>,
-                    backgroundColor: 'rgba(255, 107, 0, 0.15)',
-                    borderColor: '#FF6B00',
+                    backgroundColor: 'rgba(255, 122, 26, 0.15)',
+                    borderColor: '#FF7A1A',
                     borderWidth: 2,
                     fill: true,
                     tension: 0.3

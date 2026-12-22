@@ -70,7 +70,7 @@
 }
 
 .sidebar-menu-item a:hover {
-    background-color: rgba(255, 107, 0, 0.05);
+    background-color: rgba(255, 122, 26, 0.05);
     border-left-color: var(--accent-primary);
     color: var(--accent-primary);
 }
@@ -80,7 +80,7 @@
 }
 
 .sidebar-menu-item.active a {
-    background-color: rgba(255, 107, 0, 0.1);
+    background-color: rgba(255, 122, 26, 0.1);
     border-left-color: var(--accent-primary);
     color: var(--accent-primary);
 }
@@ -140,7 +140,7 @@
 }
 
 .feed-post-card:hover {
-    border-color: rgba(255, 107, 0, 0.4);
+    border-color: rgba(255, 122, 26, 0.4);
     box-shadow: 0 5px 15px rgba(0,0,0,0.4);
 }
 
@@ -443,7 +443,7 @@
     }
     
     .sidebar-menu-item.active a {
-        background-color: rgba(255, 107, 0, 0.1) !important;
+        background-color: rgba(255, 122, 26, 0.1) !important;
         border-left-color: var(--accent-primary) !important;
         border-bottom-color: transparent !important;
     }

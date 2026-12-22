@@ -126,7 +126,7 @@
 .feature-box:hover {
     border-color: var(--accent-primary);
     transform: scale(1.02);
-    box-shadow: 0 10px 25px rgba(255, 107, 0, 0.1);
+    box-shadow: 0 10px 25px rgba(255, 122, 26, 0.1);
 }
 
 .feature-icon {

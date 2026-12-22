@@ -206,11 +206,11 @@ http_response_code(404);
         h1 {
             font-family: 'Bebas Neue', sans-serif;
             font-size: 8rem;
-            color: #FF6B00;
+            color: #FF7A1A;
             line-height: 1;
         }
         .btn-gomos {
-            background-color: #FF6B00;
+            background-color: #FF7A1A;
             color: #0D0D0D;
             font-weight: bold;
             font-family: 'Bebas Neue', sans-serif;
@@ -221,7 +221,7 @@ http_response_code(404);
             transition: all 0.3s ease;
         }
         .btn-gomos:hover {
-            background-color: #A3E635;
+            background-color: #FACC15;
             color: #0D0D0D;
             transform: scale(1.05);
         }

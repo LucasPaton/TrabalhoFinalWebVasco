@@ -204,7 +204,7 @@ require_once __DIR__ . '/../partials/header.php';
                                 datasets: [{
                                     label: 'Tonelagem Total Acumulada (Séries x Repetições x Carga)',
                                     data: [<?= e($volume1) ?>, <?= e($volume2) ?>],
-                                    backgroundColor: ['#FF6B00', '#A3E635'],
+                                    backgroundColor: ['#FF7A1A', '#FACC15'],
                                     borderColor: ['#D65900', '#8DCC22'],
                                     borderWidth: 1
                                 }]
