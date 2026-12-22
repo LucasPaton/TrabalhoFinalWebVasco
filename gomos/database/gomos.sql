@@ -200,7 +200,7 @@ INSERT INTO usuarios (nome, username, email, senha, foto_perfil, bio, nivel_fitn
 ('Julio Balestrin', 'julinho', 'julio@balestrin.com', '$2y$10$OvvNjg/OrA6KrZ9BWILAvOQWbijR4MDu5Qq464JELs1zpyt9V2Be.', 'julio.jpg', 'Treinador dos monstros. Aqui o treino é até a falha.', 'avancado', 4, 'Vila Velha', 'ES', 115.00, 185, 1, 3, 80),
 ('Felipe Franco', 'fefranco', 'felipe@franco.com', '$2y$10$OvvNjg/OrA6KrZ9BWILAvOQWbijR4MDu5Qq464JELs1zpyt9V2Be.', 'felipe.jpg', 'Vem monstro! Quem não esmaga não cresce.', 'avancado', 3, 'Vitória', 'ES', 92.50, 180, 1, 2, 70),
 ('Carol Borba', 'carolborba', 'carol@borba.com', '$2y$10$OvvNjg/OrA6KrZ9BWILAvOQWbijR4MDu5Qq464JELs1zpyt9V2Be.', 'carol.jpg', 'Profissional de E.F., dicas de treino em casa e academia!', 'intermediario', 2, 'Vitória', 'ES', 62.00, 168, 1, 1, 45),
-('Lucas Paton', 'lucaspaton', 'lcspaton@gmail.com', '$2y$10$OvvNjg/OrA6KrZ9BWILAvOQWbijR4MDu5Qq464JELs1zpyt9V2Be.', 'default_avatar.png', 'Focando na hipertrofia e na consistência.', 'iniciante', 1, 'Vitória', 'ES', 78.00, 175, 1, 0, 15);
+('Lucas Paton', 'lucaspaton', 'demo@gomos.local', '$2y$10$OvvNjg/OrA6KrZ9BWILAvOQWbijR4MDu5Qq464JELs1zpyt9V2Be.', 'default_avatar.png', 'Focando na hipertrofia e na consistência.', 'iniciante', 1, 'Vitória', 'ES', 78.00, 175, 1, 0, 15);
 
 -- 3. Atualizar total de membros nas academias correspondentes
 UPDATE academias SET total_membros = 3 WHERE id = 1; -- Ramon, Cariani, Lucas

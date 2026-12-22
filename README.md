@@ -326,7 +326,7 @@ Todos os usuários da seed usam a senha `123456`.
 | Usuário avançado | `ramon@dino.com` ou `ramondino` |
 | Usuário avançado | `renato@cariani.com` ou `rcariani` |
 | Usuário intermediário | `carol@borba.com` ou `carolborba` |
-| Usuário iniciante | `lcspaton@gmail.com` ou `lucaspaton` |
+| Usuário iniciante | `demo@gomos.local` ou `lucaspaton` |
 | Administrador | `admin@gomos.com` |
 | Moderador | `moderador@gomos.com` |
 
